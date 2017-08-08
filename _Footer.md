@@ -1,1 +1,0 @@
-![](https://github.com/HCLS/linux-4.11/files/1207007/CPS.IP.17-07-24.pdf)
