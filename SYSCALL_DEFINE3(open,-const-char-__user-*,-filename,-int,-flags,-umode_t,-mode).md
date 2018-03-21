@@ -38,4 +38,7 @@
 1074     if (force_o_largefile())
 1075         flags |= O_LARGEFILE;
 ```
+offset 크기 설정
+
+#### [[do_sys_open(AT_FDCWD, filename, flags, mode)|long do_sys_open(int dfd, const char __user *filename, int flags, umode_t mode)]]
 
