@@ -1,20 +1,41 @@
 ## Code
 
-```[C#]
+```C
 /* fs/open.c */
-SYSCALL_DEFINE3(open, const char __user *, filename, int, flags, umode_t, mode)
-{
-    if (force_o_largefile())
-        flags |= O_LARGEFILE;
-
-    return do_sys_open(AT_FDCWD, filename, flags, mode);
-}
+1072 SYSCALL_DEFINE3(open, const char __user *, filename, int, flags, umode_t, mode)
+1073 {
+1074     if (force_o_largefile())
+1075         flags |= O_LARGEFILE;
+1076
+1077     return do_sys_open(AT_FDCWD, filename, flags, mode);
+1078 }
 ```
 
-## Analysis
+## Overview
 
 > _Open routine 분석의 시작점이다._
 
 
+## Analysis
 
+
+#### parameters 
+```c
+1072 SYSCALL_DEFINE3(open, const char __user *, filename, int, flags, umode_t, mode)
+```
+
+* open : system call로 등록하려는 함수이름 
+* const char __user * : filename의 타입
+* filename : open 하려는 파일명
+* int : flags의 타입
+* flags : open flags, ex) O_CREAT | O_RDWR etc. 
+* umode_t : mode의 타입
+* mode : mode
+
+#### [[force_o_largefile()|force_o_largefile()]]
+
+```C
+1074     if (force_o_largefile())
+1075         flags |= O_LARGEFILE;
+```
 
