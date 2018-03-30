@@ -32,6 +32,8 @@
 * umode_t : mode의 타입
 * mode : mode
 
+***
+
 #### [[force_o_largefile()|force_o_largefile()]]
 
 ```C
