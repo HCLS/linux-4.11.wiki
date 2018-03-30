@@ -1,0 +1,75 @@
+## Code
+```c
+ 898 static inline int build_open_flags(int flags, umode_t mode, struct open_flags *op)
+ 899 {
+ 900         int lookup_flags = 0;
+ 901         int acc_mode = ACC_MODE(flags);
+ 902
+ 903         if (flags & (O_CREAT | __O_TMPFILE))
+ 904                 op->mode = (mode & S_IALLUGO) | S_IFREG;
+ 905         else
+ 906                 op->mode = 0;
+ 907
+ 908         /* Must never be set by userspace */
+ 909         flags &= ~FMODE_NONOTIFY & ~O_CLOEXEC;
+ 910
+ 911         /*
+ 912          * O_SYNC is implemented as __O_SYNC|O_DSYNC.  As many places only
+ 913          * check for O_DSYNC if the need any syncing at all we enforce it's
+ 914          * always set instead of having to deal with possibly weird behaviour
+ 915          * for malicious applications setting only __O_SYNC.
+ 916          */
+ 917         if (flags & __O_SYNC)
+ 918                 flags |= O_DSYNC;
+ 919
+ 920         if (flags & __O_TMPFILE) {
+ 921                 if ((flags & O_TMPFILE_MASK) != O_TMPFILE)
+ 922                         return -EINVAL;
+ 923                 if (!(acc_mode & MAY_WRITE))
+ 924                         return -EINVAL;
+ 925         } else if (flags & O_PATH) {
+ 926                 /*
+ 927                  * If we have O_PATH in the open flag. Then we
+ 928                  * cannot have anything other than the below set of flags
+ 929                  */
+ 930                 flags &= O_DIRECTORY | O_NOFOLLOW | O_PATH;
+ 931                 acc_mode = 0;
+ 932         }
+ 933
+ 934         op->open_flag = flags;
+ 935
+ 936         /* O_TRUNC implies we need access checks for write permissions */
+ 937         if (flags & O_TRUNC)
+ 938                 acc_mode |= MAY_WRITE;
+ 939
+ 940         /* Allow the LSM permission hook to distinguish append
+ 941            access from general write access. */
+ 942         if (flags & O_APPEND)
+ 943                 acc_mode |= MAY_APPEND;
+ 944
+ 945         op->acc_mode = acc_mode;
+ 946
+ 947         op->intent = flags & O_PATH ? 0 : LOOKUP_OPEN;
+ 948
+ 949         if (flags & O_CREAT) {
+ 950                 op->intent |= LOOKUP_CREATE;
+ 951                 if (flags & O_EXCL)
+ 952                         op->intent |= LOOKUP_EXCL;
+ 953         }
+ 954
+ 955         if (flags & O_DIRECTORY)
+ 956                 lookup_flags |= LOOKUP_DIRECTORY;
+ 957         if (!(flags & O_NOFOLLOW))
+ 958                 lookup_flags |= LOOKUP_FOLLOW;
+ 959         op->lookup_flags = lookup_flags;
+ 960         return 0;
+ 961 }
+```
+
+## Overview
+
+## Analysis
+#### parameters 
+* int flags
+* umode_t mode
+* struct open_flags *op
