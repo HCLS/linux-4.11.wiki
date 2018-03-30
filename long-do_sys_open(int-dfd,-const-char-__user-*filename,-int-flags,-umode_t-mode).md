@@ -54,3 +54,21 @@
 ```c
 1039 int fd = build_open_flags(flags,mode,&op);
 ```
+#### [[struct filename | struct filename]]
+```c
+1040         struct filename *tmp;
+```
+
+```c
+1042         if (fd)
+1043                 return fd;
+1044
+1045         tmp = getname(filename);
+1046         if (IS_ERR(tmp))
+1047                 return PTR_ERR(tmp);
+```
+
+#### [[get_unused_fd_flags|]]
+```c
+1049         fd = get_unused_fd_flags(flags);
+```
