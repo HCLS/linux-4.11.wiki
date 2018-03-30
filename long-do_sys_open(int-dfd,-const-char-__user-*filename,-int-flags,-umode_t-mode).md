@@ -51,6 +51,7 @@
 1038         struct open_flags op;
 ```
 
+
 #### [[static inline int build_open_flags(int flags, umode_t mode, struct open_flags *op)|static inline int build_open_flags(int flags, umode_t mode, struct open_flags *op)]]
 ```c
 1039 int fd = build_open_flags(flags,mode,&op);
@@ -60,6 +61,8 @@
 ```c
 1040         struct filename *tmp;
 ```
+
+
 
 ```c
 1042         if (fd)
