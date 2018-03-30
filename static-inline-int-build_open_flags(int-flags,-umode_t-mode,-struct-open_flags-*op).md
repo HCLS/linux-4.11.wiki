@@ -1,5 +1,6 @@
 ## Code
 ```c
+/* fs/open.c */
  898 static inline int build_open_flags(int flags, umode_t mode, struct open_flags *op)
  899 {
  900         int lookup_flags = 0;
