@@ -68,7 +68,7 @@
 1047                 return PTR_ERR(tmp);
 ```
 
-#### [[get_unused_fd_flags|]]
+#### [[int get_unused_fd_flags(unsigned flags)|int get_unused_fd_flags(unsigned flags)]]
 ```c
 1049         fd = get_unused_fd_flags(flags);
 ```
