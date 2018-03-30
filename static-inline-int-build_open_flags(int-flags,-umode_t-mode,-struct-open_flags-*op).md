@@ -71,6 +71,21 @@
 
 ## Analysis
 #### parameters 
-* int flags
+* int flags : 
 * umode_t mode
 * struct open_flags *op
+
+***
+
+```c
+ 900         int lookup_flags = 0;
+ 901         int acc_mode = ACC_MODE(flags);
+```
+인자로 받은 flags로 부터 O_ACCMODE (O_RDONLY, O_WRONLY. O_RDWR)를 추출
+
+```c
+ 903         if (flags & (O_CREAT | __O_TMPFILE))
+ 904                 op->mode = (mode & S_IALLUGO) | S_IFREG;
+ 905         else
+ 906                 op->mode = 0;
+```
