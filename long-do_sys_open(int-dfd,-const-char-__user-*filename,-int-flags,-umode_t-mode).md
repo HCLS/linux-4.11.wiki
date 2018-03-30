@@ -1,5 +1,33 @@
 ## Code
 ```c
+/* fs/open.c */
+1036 long do_sys_open(int dfd, const char __user *filename, int flags, umode_t mode)
+1037 {
+1038         struct open_flags op;
+1039         int fd = build_open_flags(flags, mode, &op);
+1040         struct filename *tmp;
+1041
+1042         if (fd)
+1043                 return fd;
+1044
+1045         tmp = getname(filename);
+1046         if (IS_ERR(tmp))
+1047                 return PTR_ERR(tmp);
+1048
+1049         fd = get_unused_fd_flags(flags);
+1050         if (fd >= 0) {
+1051                 struct file *f = do_filp_open(dfd, tmp, &op);
+1052                 if (IS_ERR(f)) {
+1053                         put_unused_fd(fd);
+1054                         fd = PTR_ERR(f);
+1055                 } else {
+1056                         fsnotify_open(f);
+1057                         fd_install(fd, f);
+1058                 }
+1059         }
+1060         putname(tmp);
+1061         return fd;
+1062 }
 ```
 
 ## Overview
