@@ -17,8 +17,8 @@
 
 #### Members 
 
-* open_flags :  
+* open_flags : 
 * mode : 
 * acc_mode : 
-* intent :
+* intent : 
 * lookup_flags : 
