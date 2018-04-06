@@ -84,9 +84,13 @@
 ```
 인자로 받은 flags로 부터 O_ACCMODE (O_RDONLY, O_WRONLY. O_RDWR)를 추출
 
+
+#### op->mode 세팅
 ```c
  903         if (flags & (O_CREAT | __O_TMPFILE))
  904                 op->mode = (mode & S_IALLUGO) | S_IFREG;
  905         else
  906                 op->mode = 0;
 ```
+
+
