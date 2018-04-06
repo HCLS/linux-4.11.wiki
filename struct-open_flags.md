@@ -12,6 +12,8 @@
 ```
 
 ## Overview
+파일 open에 대한 flag 홀더, 매 open시 생성
+
 
 ## Analysis
 
