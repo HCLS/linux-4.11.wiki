@@ -82,7 +82,7 @@
  900         int lookup_flags = 0;
  901         int acc_mode = ACC_MODE(flags);
 ```
-인자로 받은 flags로 부터 O_ACCMODE (O_RDONLY, O_WRONLY. O_RDWR)에 해당하는 비트를 추출
+* 인자로 받은 flags로 부터 O_ACCMODE (O_RDONLY, O_WRONLY. O_RDWR)에 해당하는 비트를 추출
 
 #### op->mode 세팅
 ```c
@@ -91,5 +91,6 @@
  905         else
  906                 op->mode = 0;
 ```
-만약 플래그가 CREAT거나 TMPFILE인 경우 인자로 받은 mode로 부터 S_IALLUGO (S_ISUID|S_ISGID|S_ISVTX(sticky bit)|S_IRWXUGO(0777))에 해당하는 비트를 추출한 뒤 일반 파일 flag (S_IFREG)를 추가하여 op->mode에 세팅
+* 만약 플래그가 CREAT거나 TMPFILE인 경우 인자로 받은 mode로 부터 S_IALLUGO (S_ISUID|S_ISGID|S_ISVTX(sticky bit)|S_IRWXUGO(0777))에 해당하는 비트를 추출한 뒤 일반 파일 flag (S_IFREG)를 추가하여 op->mode에 세팅
+
 
