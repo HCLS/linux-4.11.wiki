@@ -93,4 +93,10 @@
 ```
 * 만약 플래그가 CREAT거나 TMPFILE인 경우 인자로 받은 mode로 부터 S_IALLUGO (S_ISUID|S_ISGID|S_ISVTX(sticky bit)|S_IRWXUGO(0777))에 해당하는 비트를 추출한 뒤 일반 파일 flag (S_IFREG)를 추가하여 op->mode에 세팅
 
+#### flag 예외처리
+```c
+ 908         /* Must never be set by userspace */
+ 909         flags &= ~FMODE_NONOTIFY & ~O_CLOEXEC;
+```
+* FMODE_NONOTIFY와 O_CLOEXEC flag는 유저 스페이스에서 설정되서는 안되는 플래그 이므로 0으로 세팅한다.
 
