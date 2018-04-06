@@ -17,8 +17,8 @@
 
 #### Members 
 
-* open_flags : 
-* mode : 
-* acc_mode : 
+* open_flags : open flag(O_CREAT|O_RDONLY...)
+* mode : file의 mode(drwxrwxr-x, -rw-rw-r--...)
+* acc_mode : O_RDONLY, O_WRONLY, O_RDWR
 * intent : 
 * lookup_flags : 
