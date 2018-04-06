@@ -77,6 +77,7 @@
 
 ***
 
+#### #define ACC_MODE(x) ("\004\002\006\006"[(x)&O_ACCMODE])
 ```c
  900         int lookup_flags = 0;
  901         int acc_mode = ACC_MODE(flags);
