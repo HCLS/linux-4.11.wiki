@@ -153,7 +153,7 @@
 * O_CREAT인 경우 LOOKUP_CREATE 세팅
 * O_EXCL인 경우 LOOKUP_EXCL 세팅
 
-* intent는 파일에 대해서 정말 수행하고자 하는 동작(create, open, execute ...)을 암시
+cf) intent는 파일에 대해서 정말 수행하고자 하는 동작(create, open, execute ...)을 암시
 
 
 #### op->lookup 세팅
