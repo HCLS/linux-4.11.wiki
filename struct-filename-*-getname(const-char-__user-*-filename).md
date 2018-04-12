@@ -9,6 +9,7 @@
 ```
 
 ## Overview
+flag없이 getname_flags를 호출한다.
 
 ## Analysis
 #### parameters 
