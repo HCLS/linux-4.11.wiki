@@ -112,7 +112,7 @@
 ```
 새로운 file 이름을 캐싱하기 위하여 name_cachep 슬랩할당자에 메모리 공간 할당을 요청한다.
 
-#### [[__putname(name)|__putname(name)]]
+#### strncpy_from_user
 ```c
  141         /*
  142          * First, try to embed the struct filename inside the names_cache
@@ -127,6 +127,12 @@
  151                 return ERR_PTR(len);
  152         }
  153
+```
+filename이 가리키고 있는 유저영역의 문자열을 result->iname으로 최대 EMBEDDED_NAME_MAX 만큼 복사해온다.
+드물게 복사에 실패한 경우, [[__putname(name)|__putname(name)]]을 통하여 할당받은 result를 해제하고 에러를 리턴한다.
+
+#### abc
+```c
  154         /*
  155          * Uh-oh. We have a name that's approaching PATH_MAX. Allocate a
  156          * separate struct filename so we can dedicate the entire
@@ -162,3 +168,8 @@
  186         }
  187
 ```
+EMBEDDED_NAME_MAX와 비교해서 더 큰 사이즈가 필요한 경우 filename에서 실제 문자열을 저장하는 영역을 제외한 메타정보 공간의 크기를 size 변수에 저장한다.
+실제 문자열을 복사하기 위한 공간을 가리키고 있던 kname은 filename 구조체의 시작부분을 가리키도록 변경한다.
+result에 size 만큼의 공간을 할당받고 실제 문자열을 가리키는 name 필드에 kname의 값을 복사한다.
+이로써 PATH_MAX(==sizeof(struct filename)) 만큼의 공간을 확보하였으며 다시 복사를 시도한다.
+시도하는 과정에 에러가 발생하면 할당받은 공간을 해제하고 에러를 리턴한다.
