@@ -59,8 +59,7 @@ file을 open할때 사용된 flags, mode에 대한 정보를 추출해서 가공
 1040         struct filename *tmp;
 ```
 
-
-
+#### [[struct filename * getname(const char __user * filename)|struct filename * getname(const char __user * filename)]]
 ```c
 1042         if (fd)
 1043                 return fd;
