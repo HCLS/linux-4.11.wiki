@@ -46,16 +46,13 @@
 
 ***
 
-#### [[struct open_flags|struct open_flags]]
-```c
-1038         struct open_flags op;
-```
-
 
 #### [[static inline int build_open_flags(int flags, umode_t mode, struct open_flags *op)|static inline int build_open_flags(int flags, umode_t mode, struct open_flags *op)]]
 ```c
-1039 int fd = build_open_flags(flags,mode,&op);
+1038         struct open_flags op;
+1039         int fd = build_open_flags(flags,mode,&op);
 ```
+file을 open할때 사용된 flags, mode에 대한 정보를 추출해서 가공한 뒤 [[op|struct open_flags]]의 필드를 채운다. 
 
 #### [[struct filename | struct filename]]
 ```c
