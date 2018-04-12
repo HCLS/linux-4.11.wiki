@@ -96,5 +96,4 @@
 * int *empty
 
 ***
-
-#### [[static inline int build_open_flags(int flags, umode_t mode, struct open_flags *op)|static inline int 
+|
