@@ -104,14 +104,13 @@
 ```
 * 필요한 변수들을 선언한다.
 
-####[[__getname|__getname(void)]]
+####[[__getname()|__getname()]]
 ```c
- 133         result = audit_reusename(filename);
- 134         if (result)
- 135                 return result;
- 136
  137         result = __getname();
  138         if (unlikely(!result))
  139                 return ERR_PTR(-ENOMEM);
 ```
+새로운 file 이름을 캐싱하기 위하여 name_cachep 슬랩할당자에 메모리 공간 할당을 요청한다.
+
+
 |
