@@ -1,6 +1,6 @@
 ## Code
 ```c
-/* fs/open.c */
+/* fs/namei.c */
  126 struct filename *
  127 getname_flags(const char __user *filename, int flags, int *empty)
  128 {
