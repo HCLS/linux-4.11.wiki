@@ -156,7 +156,7 @@
 cf) intent는 파일에 대해서 정말 수행하고자 하는 동작(create, open, execute ...)을 암시
 
 
-#### op->lookup 세팅
+#### op->lookup_flags 세팅
 ```c
  955         if (flags & O_DIRECTORY)
  956                 lookup_flags |= LOOKUP_DIRECTORY;
