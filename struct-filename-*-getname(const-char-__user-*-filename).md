@@ -14,4 +14,6 @@
 #### parameters 
 * const char __user * filename
 
+***
+
 #### [[struct filename * getname_flags(const char __user *filename, int flags, int *empty)|struct filename * getname_flags(const char __user *filename, int flags, int *empty)]]
