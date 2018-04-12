@@ -104,7 +104,7 @@
 ```
 * 필요한 변수들을 선언한다.
 
-####[[__getname()|__getname()]]
+#### [[__getname()|__getname()]]
 ```c
  137         result = __getname();
  138         if (unlikely(!result))
