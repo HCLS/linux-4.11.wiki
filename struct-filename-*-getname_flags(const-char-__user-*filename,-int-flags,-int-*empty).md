@@ -104,6 +104,7 @@
 ```
 * 필요한 변수들을 선언한다.
 
+####[[__getname|__getname(void)]]
 ```c
  133         result = audit_reusename(filename);
  134         if (result)
