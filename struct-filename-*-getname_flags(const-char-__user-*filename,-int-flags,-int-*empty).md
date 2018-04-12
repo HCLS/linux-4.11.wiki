@@ -131,7 +131,7 @@
 * filename이 가리키고 있는 유저영역의 문자열을 result->iname으로 최대 EMBEDDED_NAME_MAX 만큼 복사
 * 드물게 복사에 실패한 경우, [[__putname(name)|__putname(name)]]을 통하여 할당받은 result를 해제하고 에러를 리턴
 
-#### abc
+#### EMBEDDED_NAME_MAX <= 문자열 길이 < PATH_MAX 인 경우 
 ```c
  154         /*
  155          * Uh-oh. We have a name that's approaching PATH_MAX. Allocate a
