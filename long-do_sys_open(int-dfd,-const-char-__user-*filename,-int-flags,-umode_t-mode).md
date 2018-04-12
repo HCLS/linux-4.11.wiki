@@ -54,13 +54,12 @@
 ```
 file을 open할때 사용된 flags, mode에 대한 정보를 추출해서 가공한 뒤 [[op|struct open_flags]]의 필드를 채운다. 
 
-#### [[struct filename | struct filename]]
-```c
-1040         struct filename *tmp;
-```
+
 
 #### [[struct filename * getname(const char __user * filename)|struct filename * getname(const char __user * filename)]]
 ```c
+1040         struct filename *tmp;
+1041
 1042         if (fd)
 1043                 return fd;
 1044
@@ -68,6 +67,7 @@ file을 open할때 사용된 flags, mode에 대한 정보를 추출해서 가공
 1046         if (IS_ERR(tmp))
 1047                 return PTR_ERR(tmp);
 ```
+위에서 수행한 build_open_flags가 제대로 수행되었는지 확인한다. [[tmp | struct filename]]
 
 #### [[int get_unused_fd_flags(unsigned flags)|int get_unused_fd_flags(unsigned flags)]]
 ```c
