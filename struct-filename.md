@@ -18,7 +18,7 @@
 #### Members 
 
 * name :  
-* uptr : 
-* aname : 
-* refcnt :
+* uptr : 유저 영역에 있는 file이름을 가리키는 포인터
+* aname : audit 시스템이 로그 파일로 캡쳐하기 위한 필드 정의
+* refcnt : 참조 카운트
 * iname[] : 
