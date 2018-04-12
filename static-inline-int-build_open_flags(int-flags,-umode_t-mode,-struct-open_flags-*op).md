@@ -164,6 +164,6 @@ cf) intent는 파일에 대해서 정말 수행하고자 하는 동작(create, o
  958                 lookup_flags |= LOOKUP_FOLLOW;
  959         op->lookup_flags = lookup_flags;
 ```
-* 플래그에 디렉토리나 링크 비트가 세팅되어있는지 확인하여 lookup_flag를 세팅
+* 플래그에 디렉토리나 링크 비트가 세팅되어있는지 확인하여 lookup_flags를 세팅
   * LOOKUP_DIRECTORY : 디렉토리를 오픈하려는 경우  
   * LOOKUP_FOLLOW : 심볼릭 링크를 오픈하려는 경우
