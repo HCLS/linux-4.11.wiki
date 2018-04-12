@@ -96,4 +96,21 @@
 * int *empty
 
 ***
+
+```c
+ 129         struct filename *result;
+ 130         char *kname;
+ 131         int len;
+```
+* 필요한 변수들을 선언한다.
+
+```c
+ 133         result = audit_reusename(filename);
+ 134         if (result)
+ 135                 return result;
+ 136
+ 137         result = __getname();
+ 138         if (unlikely(!result))
+ 139                 return ERR_PTR(-ENOMEM);
+```
 |
