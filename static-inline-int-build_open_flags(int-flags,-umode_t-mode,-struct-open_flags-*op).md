@@ -151,6 +151,9 @@
 ```
 * O_PATH인 경우 0으로 세팅, 아닌경우 LOOKUP_OPEN 세팅
   * O_PATH : 파일시스템 트리 상의 특정 위치를 나타내거나, 순수한 파일 디스크립터 레벨에서 수행할 수 있는 동작(close, fcntl, dup 등 ...)만을 허용하는 파일 디스크립터를 얻기위해 사용
+  * O_PATH가 O_NOFOLLOW와 같이 쓰이면, dirfd로써 사용이 가능하다. fchownat, fstatat, linkat, readlinkat 이 시스템콜들을 symbolic link에 한해서 enpty path와 함께 사용 가능
+  * O_PATH가 O_DIRECTORY와 같이 쓰이면, dirfd로써 사용이 가능하다. 디렉토리에 대해서 fstatat을 empty path와 함께 사용가능 
+  * empty path는 dirfd의 처리를 위해 사용
 * O_CREAT인 경우 LOOKUP_CREATE 세팅
 * O_EXCL인 경우 LOOKUP_EXCL 세팅
 
