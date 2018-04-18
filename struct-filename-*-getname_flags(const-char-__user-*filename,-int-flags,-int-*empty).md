@@ -82,7 +82,8 @@
 ```
 
 ## Overview
-
+* filename구조체에 file path정보를 채운 후 반환 
+* flags, empty 유무에 따라 empty path를 허용
 
 ## Analysis
 #### parameters
@@ -186,8 +187,8 @@
  196                 }
  197         }
 ```
-* ref count를 1로 설정한다.
-* 
+* ref count 추가
+* dirfd를 인자로 받는 시스템콜(readlinkat, fstatat ...)을 통해 getname_flags가 호출된 경우 empty path를 허용
 
 ```c
  199         result->uptr = filename;
