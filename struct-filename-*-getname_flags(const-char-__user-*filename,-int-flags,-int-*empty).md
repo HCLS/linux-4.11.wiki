@@ -173,3 +173,30 @@
 * result에 size 만큼의 공간을 할당받고 실제 문자열을 가리키는 name 필드에 kname의 값을 복사
 * 이로써 PATH_MAX(==sizeof(struct filename)) 만큼의 공간을 확보하였으며 다시 복사를 시도
 * 시도하는 과정에 에러가 발생하면 할당받은 공간을 해제하고 에러를 리턴
+
+```c
+ 188         result->refcnt = 1;
+ 189         /* The empty path is special. */
+ 190         if (unlikely(!len)) {
+ 191                 if (empty)
+ 192                         *empty = 1;
+ 193                 if (!(flags & LOOKUP_EMPTY)) {
+ 194                         putname(result);
+ 195                         return ERR_PTR(-ENOENT);
+ 196                 }
+ 197         }
+```
+* ref count를 1로 설정한다.
+* 
+
+```c
+ 199         result->uptr = filename;
+ 200         result->aname = NULL;
+ 201         audit_getname(result);
+ 202         return result;
+```
+* result의 필드값을 채운 후 리턴
+
+
+
+
