@@ -68,6 +68,7 @@
 ```
 
 ## Overview
+인자로 넘어온 mode와 flags를 파싱하여 open_flags값을 채운다.
 
 ## Analysis
 #### parameters 
