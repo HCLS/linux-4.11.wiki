@@ -70,3 +70,13 @@
 * unsigned start
 * unsigned end
 * unsigned flags
+
+
+[[struct fdtable *fdt|struct fdtable]]
+```c
+500         unsigned int fd;
+501         int error;
+502         struct fdtable *fdt;
+503
+504         spin_lock(&files->file_lock);
+```
