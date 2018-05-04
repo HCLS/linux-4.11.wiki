@@ -13,3 +13,5 @@
 ## Analysis
 #### parameters 
 * unsigned flags
+
+#### [[__alloc_fd(current->files, 0, rlimit(RLIMIT_NOFILE), flags)|__alloc_fd(current->files, 0, rlimit(RLIMIT_NOFILE), flags)]]
