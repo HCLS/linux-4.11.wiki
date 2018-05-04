@@ -15,10 +15,10 @@ struct fdtable {
 ## Analysis
 
 ### Member
-- unsigned int max_fds
-- struct file __rcu **fd
-- unsigned long *close_on_exec
-- unsigned long *open_fds
-- unsigned long *full_fds_bits
-- struct rcu_head rcu
+- max_fds : 확장가능한 최대 fd 개수
+- fd : [[files_struct|files_struct]]의 fd_array
+- close_on_exec : 미지의 영역
+- open_fds
+- full_fds_bits
+- rcu
 
