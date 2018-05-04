@@ -14,4 +14,4 @@
 #### parameters 
 * unsigned flags
 
-#### [[__alloc_fd(current->files, 0, rlimit(RLIMIT_NOFILE), flags)|__alloc_fd(current->files, 0, rlimit(RLIMIT_NOFILE), flags)]]
+#### [[__alloc_fd(current->files, 0, rlimit(RLIMIT_NOFILE), flags)|int __alloc_fd(struct files_struct *files, unsigned start, unsigned end, unsigned flags)]]
