@@ -36,8 +36,8 @@
 * count:
 * resize_in_progress:
 * resize_wait:
-* fdt:
-* fdtab:
+* fdt: 
+* fdtab: 
 * ____cacheline_aligned_in_smp:
 * next_fd:
 * close_on_exec_init[1]:
