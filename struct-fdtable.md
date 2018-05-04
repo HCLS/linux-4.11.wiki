@@ -16,7 +16,7 @@ struct fdtable {
 
 ### Member
 - max_fds : 확장가능한 최대 fd 개수
-- fd : [[files_struct|files_struct]]의 fd_array
+- fd : [[files_struct|struct files_struct]]의 fd_array
 - close_on_exec : 미지의 영역
 - open_fds
 - full_fds_bits
