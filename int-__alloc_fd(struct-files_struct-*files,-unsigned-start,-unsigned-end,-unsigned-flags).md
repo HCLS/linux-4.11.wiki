@@ -66,7 +66,7 @@
 
 ## Analysis
 #### parameters 
-* struct files_struct *files
+* [[struct files_struct *files|struct files_struct]]
 * unsigned start
 * unsigned end
 * unsigned flags
