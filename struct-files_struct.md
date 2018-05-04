@@ -43,4 +43,4 @@
 * close_on_exec_init[1]:
 * open_fds_init[1]:
 * full_fds_bits_init[1]:
-* fd_array[NR_OPEN_DEFAULT]:
+* fd_array[NR_OPEN_DEFAULT]:  
