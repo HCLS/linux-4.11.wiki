@@ -67,9 +67,9 @@ file을 open할때 사용된 flags, mode에 대한 정보를 추출해서 가공
 1046         if (IS_ERR(tmp))
 1047                 return PTR_ERR(tmp);
 ```
-위에서 수행한 build_open_flags가 제대로 수행되었는지 확인한다. 
+fd값을 비교하여 build_open_flags가 제대로 수행되었는지 확인한다. 
 
-유저영역으로부터 커널영역으로 file path를 복사하고 [[tmp | struct filename]]를 채운다(?).
+유저영역으로부터 커널영역으로 file path를 복사한다.
 
 #### [[int get_unused_fd_flags(unsigned flags)|int get_unused_fd_flags(unsigned flags)]]
 ```c
