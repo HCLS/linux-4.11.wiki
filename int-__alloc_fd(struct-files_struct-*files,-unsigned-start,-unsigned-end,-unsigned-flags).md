@@ -1,0 +1,74 @@
+## Code
+```c
+494 /*
+495  * allocate a file descriptor, mark it busy.
+496  */
+497 int __alloc_fd(struct files_struct *files,
+498                unsigned start, unsigned end, unsigned flags)
+499 {
+500         unsigned int fd;
+501         int error;
+502         struct fdtable *fdt;
+503
+504         spin_lock(&files->file_lock);
+505 repeat:
+506         fdt = files_fdtable(files);
+507         fd = start;
+508         if (fd < files->next_fd)
+509                 fd = files->next_fd;
+510
+511         if (fd < fdt->max_fds)
+512                 fd = find_next_fd(fdt, fd);
+513
+514         /*
+515          * N.B. For clone tasks sharing a files structure, this test
+516          * will limit the total number of files that can be opened.
+517          */
+518         error = -EMFILE;
+519         if (fd >= end)
+520                 goto out;
+521
+522         error = expand_files(files, fd);
+523         if (error < 0)
+524                 goto out;
+525
+526         /*
+527          * If we needed to expand the fs array we
+528          * might have blocked - try again.
+529          */
+530         if (error)
+531                 goto repeat;
+532
+533         if (start <= files->next_fd)
+534                 files->next_fd = fd + 1;
+535
+536         __set_open_fd(fd, fdt);
+537         if (flags & O_CLOEXEC)
+538                 __set_close_on_exec(fd, fdt);
+539         else
+540                 __clear_close_on_exec(fd, fdt);
+541         error = fd;
+542 #if 1
+543         /* Sanity check */
+544         if (rcu_access_pointer(fdt->fd[fd]) != NULL) {
+545                 printk(KERN_WARNING "alloc_fd: slot %d not NULL!\n", fd);
+546                 rcu_assign_pointer(fdt->fd[fd], NULL);
+547         }
+548 #endif
+549
+550 out:
+551         spin_unlock(&files->file_lock);
+552         return error;
+553 }
+```
+
+## Overview
+
+## Analysis
+#### parameters 
+* struct files_struct *files
+* unsigned start
+* unsigned end
+* unsigned flags
+
+#### [[__alloc_fd(current->files, 0, rlimit(RLIMIT_NOFILE), flags)|int __alloc_fd(struct files_struct *files, unsigned start, unsigned end, unsigned flags)]]
