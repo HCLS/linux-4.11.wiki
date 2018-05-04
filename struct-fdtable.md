@@ -15,7 +15,7 @@ struct fdtable {
 ## Analysis
 
 ### Member
-- max_fds : 확장가능한 최대 fd 개수
+- max_fds : 현재 fdtable에서 가장 큰 index
 - fd : [[files_struct|struct files_struct]]의 fd_array
 - close_on_exec : 미지의 영역
 - open_fds
