@@ -80,3 +80,16 @@
 503
 504         spin_lock(&files->file_lock);
 ```
+
+```c
+505 repeat:
+506         fdt = files_fdtable(files);
+507         fd = start;
+508         if (fd < files->next_fd)
+509                 fd = files->next_fd;
+510
+511         if (fd < fdt->max_fds)
+512                 fd = find_next_fd(fdt, fd);
+```
+
+[[find_next_fd(fdt, fd)|unsigned int find_next_fd(struct fdtable *fdt, unsigned int start)]]
