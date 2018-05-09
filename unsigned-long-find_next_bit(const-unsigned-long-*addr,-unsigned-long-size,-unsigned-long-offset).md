@@ -17,4 +17,4 @@
 ## Analysis
 #### parameters
 
-[[_find_next_bit|static unsigned long _find_next_bit(const unsigned long *addr, unsigned long nbits, unsigned long start, unsigned long invert)]]
+[[_find_next_bit(addr, size, offset, 0UL)|static unsigned long _find_next_bit(const unsigned long *addr, unsigned long nbits, unsigned long start, unsigned long invert)]]
