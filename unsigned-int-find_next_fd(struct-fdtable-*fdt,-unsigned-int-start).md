@@ -18,7 +18,7 @@
 
 ## Overview
 
-[[find_next_zero_bit|unsigned long find_next_bit(const unsigned long *addr, unsigned long size, unsigned long offset)]]
+[[find_next_zero_bit|unsigned long find_next_zero_bit(const unsigned long *addr, unsigned long size, unsigned long offset)]]
 
 
 ## Analysis
