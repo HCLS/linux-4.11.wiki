@@ -22,6 +22,8 @@
 
 
 ## Analysis
+
+
 #### parameters 
-* struct fdtable *fdt
-* unsigned int start
+* struct fdtable *fdt : file descriptor table
+* unsigned int start : 검색을 시작할 인덱스
