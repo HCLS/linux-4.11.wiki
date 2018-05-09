@@ -91,5 +91,6 @@
 511         if (fd < fdt->max_fds)
 512                 fd = find_next_fd(fdt, fd);
 ```
-
+files_fdtable함수를 이용해서 files_struct 구조체에 있는 fdtable을 받아옴
+fd를 start(처음은 0부터 시작)로 설정한뒤 next_fd값보다 fd값이 작으면 fd값을 next_fd값으로 설정한다.
 [[find_next_fd(fdt, fd)|unsigned int find_next_fd(struct fdtable *fdt, unsigned int start)]]
