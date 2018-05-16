@@ -70,7 +70,7 @@
  43         start = round_down(start, BITS_PER_LONG);
  44
 ```
-tmp 값중 검색시작 인덱스보다 작은 값에 해당하는 비트를 무효화 시킴
+BITMAP_FIRST_WORD_MASK를 통해 tmp 값중 검색시작 인덱스보다 작은 값에 해당하는 비트를 무효화 시킴
 검색시작 인덱스가 포함된 검색구간의 시작 인덱스로 start를 설정
 
 ```c
