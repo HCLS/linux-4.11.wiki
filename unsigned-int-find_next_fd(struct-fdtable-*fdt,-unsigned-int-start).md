@@ -18,8 +18,6 @@
 
 ## Overview
 
-[[find_next_zero_bit|unsigned long find_next_zero_bit(const unsigned long *addr, unsigned long size, unsigned long offset)]]
-
 
 ## Analysis
 
@@ -27,3 +25,6 @@
 #### parameters 
 * struct fdtable *fdt : file descriptor table
 * unsigned int start : 검색을 시작할 인덱스
+
+
+[[find_next_zero_bit|unsigned long find_next_zero_bit(const unsigned long *addr, unsigned long size, unsigned long offset)]]
