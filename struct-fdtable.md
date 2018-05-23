@@ -15,7 +15,7 @@ struct fdtable {
 ## Analysis
 
 ### Member
-- max_fds : 현재 fdtable에서 가장 큰 index
+- max_fds : 현재 fdt가 저장할 수 있는 파일 포인터의 최대 개수
 - fd : [[files_struct|struct files_struct]]의 fd_array 혹은 fdt를 가리킴
   * fd_array : fdtable이 한번도 확장되지 않았던 경우
   * fdt : fdtable이 확장되었던 경우  
