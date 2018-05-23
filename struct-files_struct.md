@@ -36,11 +36,11 @@
 * count:
 * resize_in_progress:
 * resize_wait:
-* fdt: 실제 fd_array를 가리키는 포인터 👍(fd_alloc이 왜 굳이 fdt를 통째로 만드는지)👍
-* fdtab: 파일 디스크립터 테이블 
+* fdt: struct fdtable을 가리키는 포인터(확장되기 전에는 내장 fdtab)
+* fdtab: 초기 파일 디스크립터 테이블(확장되기 전까지 사용)
 * ____cacheline_aligned_in_smp:
 * next_fd:
 * close_on_exec_init[1]:
 * open_fds_init[1]:
 * full_fds_bits_init[1]:
-* fd_array[NR_OPEN_DEFAULT]: NR_OPEN_DEFAULT(BITS_PER_LONG) 크기만큼 확보되는 기본 fd_array 
+* fd_array[NR_OPEN_DEFAULT]: 초기 파일 포인터 테이블(확장되기 전까지 사용, NR_OPEN_DEFAULT(BITS_PER_LONG) 크기만큼 확보)
