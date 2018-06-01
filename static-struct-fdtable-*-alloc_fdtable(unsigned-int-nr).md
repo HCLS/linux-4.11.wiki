@@ -130,7 +130,7 @@
 생성된 파일 포인터 배열을 관리하기 위한 비트맵을 생성하고, 그 주소값을 파일디스크립터 테이블의 각 필드(아래 3개)에 저장함
 * open_fds : 오픈 파일디스크립터에 대한 비트맵 포인터
 * close_on_exec : close_on_exec 플래그가 세팅된 오픈 파일디스크립터에 대한 비트맵 포인터
-* full_fds_bits : 비트맵은 long 자료형 크기를 단위로 생성 및 탐색된다. full_fds_bits는 open_fds 탐색시 탐색효율을 높히기 위해 사용된다. open_fds 비트맵 중 모든 비트가 사용중인 구간의 indices를 비트맵으로 관리한다. caller의 bitbit과 관련된 부분이며, 비트맵의 비트맵 정도로 이해하면 된다 👍 
+* full_fds_bits : 비트맵은 long 자료형 크기를 단위로 생성 및 탐색된다. full_fds_bits는 open_fds 탐색시 탐색효율을 높히기 위해 사용된다. open_fds 비트맵 중 모든 비트가 사용중인 구간의 indices를 비트맵으로 관리한다. caller의 bitbit과 관련된 부분이며, 비트맵의 비트맵 정도로 이해하면 된다 
 
 ```c
 // 290에 대한 예제
