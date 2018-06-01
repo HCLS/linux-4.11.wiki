@@ -24,5 +24,5 @@ struct fdtable {
 - close_on_exec : close_on_exec이 세팅되어있는 fd들을 표시하기위한 비트맵
 - open_fds : 오픈된 fd들을 표기하기위한 비트맵
 - full_fds_bits : open_fds 비트맵에서 모두 사용중인 구간(탐색단위 : long)의 indices를 나타내기 위한 비트맵. 성능 최적화를 위해 사용한다 ( cf) 비트맵 탐색은 한번에 long 사이즈 크기만큼 진행된다 )
-- rcu : 
+- rcu : 그냥 rcu
 
