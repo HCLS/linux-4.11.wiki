@@ -42,5 +42,5 @@
 * next_fd:
 * close_on_exec_init[1]:
 * open_fds_init[1]:
-* full_fds_bits_init[1]:
+* full_fds_bits_init[1]: 
 * fd_array[NR_OPEN_DEFAULT]: 초기 파일 포인터 테이블(확장되기 전까지 사용, NR_OPEN_DEFAULT(BITS_PER_LONG) 크기만큼 확보)
