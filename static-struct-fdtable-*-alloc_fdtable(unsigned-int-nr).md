@@ -127,10 +127,31 @@
  149         return fdt;
  150
 ```
-여기서부터 👍 
-생성된 파일 포인터 배열을 관리하기 위한 비트맵을 생성하고, 그 주소값을 파일디스크립터 테이블의 open_fds에 저장함.
-* open_fds: 오픈 파일디스크립터에 대한 비트맵 포인터
-* close_on_exec: close_on_exec 플래그에 대한 비트맵 포인터
-* full_fds_bits: 잘 모르겠, 이게 BITBIT임. BITBIT은 BITS_TO_LONGS를 두 번 하였기 때문에 BITBIT임
+생성된 파일 포인터 배열을 관리하기 위한 비트맵을 생성하고, 그 주소값을 파일디스크립터 테이블의 각 필드(아래 3개)에 저장함
+* open_fds : 오픈 파일디스크립터에 대한 비트맵 포인터
+* close_on_exec : close_on_exec 플래그가 세팅된 오픈 파일디스크립터에 대한 비트맵 포인터
+* full_fds_bits : 비트맵은 long 자료형 크기를 단위로 생성 및 탐색된다. full_fds_bits는 open_fds 탐색시 탐색효율을 높히기 위해 사용된다. open_fds 비트맵 중 모든 비트가 사용중인 구간의 indices를 비트맵으로 관리한다. caller의 bitbit과 관련된 부분이며, 비트맵의 비트맵 정도로 이해하면 된다 👍 
 
+```c
+// 290에 대한 예제
+ 116         nr /= (1024 / sizeof(struct file *));                // nr = 2               
+ 117         nr = roundup_pow_of_two(nr + 1);                     // nr = 4
+ 118         nr *= (1024 / sizeof(struct file *));                // nr = 512
+
+ 133         fdt->max_fds = nr;                                   // fdt->max_fds = 512
+ 134         data = alloc_fdmem(nr * sizeof(struct file *));
+ 135         if (!data)
+ 136                 goto out_fdt;
+ 137         fdt->fd = data;                                      // fdt->fd = 512 x 8 = 4096
+ 138
+ 139         data = alloc_fdmem(max_t(size_t,
+ 140                                  2 * nr / BITS_PER_BYTE + BITBIT_SIZE(nr), L1_CACHE_BYTES));
+ 141         if (!data)
+ 142                 goto out_arr;
+ 143         fdt->open_fds = data;                                // fdt->open_fds => 64 bytes (할당되는 주소공간의 크기)
+ 144         data += nr / BITS_PER_BYTE;
+ 145         fdt->close_on_exec = data;                           // fdt->close_on_exec => 64 bytes 
+ 146         data += nr / BITS_PER_BYTE;
+ 147         fdt->full_fds_bits = data;                           // fdt->full_fdt_bits => 1 byte
+```
 
