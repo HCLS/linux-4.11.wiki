@@ -114,3 +114,5 @@ files_fdtable함수를 이용해서 files_struct 구조체에 있는 fdtable을 
 525
 ```
 너무 많은 파일이 열려있어 세팅된 fd값이 end값을 넘어가면 out으로 보내서 에러 return
+
+[[expand_files(files, fd)|static int expand_files(struct files_struct *files, unsigned int nr)]]
