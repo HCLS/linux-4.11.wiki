@@ -112,7 +112,47 @@ files_fdtable함수를 이용해서 files_struct 구조체에 있는 fdtable을 
 523         if (error < 0)
 524                 goto out;
 525
+526         /*
+527          * If we needed to expand the fs array we
+528          * might have blocked - try again.
+529          */
+530         if (error)
+531                 goto repeat;
+532
+533         if (start <= files->next_fd)
+534                 files->next_fd = fd + 1;
+535
 ```
 너무 많은 파일이 열려있어 세팅된 fd값이 end값을 넘어가면 out으로 보내서 에러 return
 
-[[expand_files(files, fd)|static int expand_files(struct files_struct *files, unsigned int nr)]]
+```c
+536         __set_open_fd(fd, fdt);
+537         if (flags & O_CLOEXEC)
+538                 __set_close_on_exec(fd, fdt);
+539         else
+540                 __clear_close_on_exec(fd, fdt);
+541         error = fd;
+```
+bitmap 세팅
+
+```c
+542 #if 1
+543         /* Sanity check */
+544         if (rcu_access_pointer(fdt->fd[fd]) != NULL) {
+545                 printk(KERN_WARNING "alloc_fd: slot %d not NULL!\n", fd);
+546                 rcu_assign_pointer(fdt->fd[fd], NULL);
+547         }
+548 #endif
+549
+```
+할당받은 fd에 해당하는 fd array slot을 초기화함
+
+```c
+550 out:
+551         spin_unlock(&files->file_lock);
+552         return error;
+553 }
+```
+
+
+
