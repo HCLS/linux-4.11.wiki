@@ -21,8 +21,8 @@
 
 ## Overview
 
-[[path_openat(&nd, op, flags (or) LOOKUP_RCU)|static struct file *path_openat(struct nameidata *nd, const struct open_flags *op, unsigned flags)]]
-
 ## Analysis
 #### parameters 
 * void
+
+[[path_openat(&nd, op, flags (or) LOOKUP_RCU)|static struct file *path_openat(struct nameidata *nd, const struct open_flags *op, unsigned flags)]]
