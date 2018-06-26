@@ -25,6 +25,6 @@
 #### parameters 
 * void
 
-[[struct nameidata|struct nameidata]]
+#### [[struct nameidata|struct nameidata]]
 
-[[path_openat(&nd, op, flags (or) LOOKUP_RCU)|static struct file *path_openat(struct nameidata *nd, const struct open_flags *op, unsigned flags)]]
+#### [[path_openat(&nd, op, flags (or) LOOKUP_RCU)|static struct file *path_openat(struct nameidata *nd, const struct open_flags *op, unsigned flags)]]
