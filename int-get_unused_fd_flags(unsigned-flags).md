@@ -9,6 +9,8 @@
 ```
 
 ## Overview
+현재 프로세스의 files_struct로 부터 사용중이지 않은 fd를 찾음
+fd 탐색은 0번부터 rlimit(RLIMIT_NOFILE)(설정된 fd 최대값)까지 실행
 
 ## Analysis
 #### parameters 
