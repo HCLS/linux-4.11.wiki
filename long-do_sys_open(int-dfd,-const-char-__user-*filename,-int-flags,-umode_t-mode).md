@@ -74,6 +74,21 @@ fd값을 비교하여 build_open_flags가 제대로 수행되었는지 확인한
 #### [[int get_unused_fd_flags(unsigned flags)|int get_unused_fd_flags(unsigned flags)]]
 ```c
 1049         fd = get_unused_fd_flags(flags);
+1050         if (fd >= 0) {
+1051                 struct file *f = do_filp_open(dfd, tmp, &op);
+1052                 if (IS_ERR(f)) {
+1053                         put_unused_fd(fd);
+1054                         fd = PTR_ERR(f);
+1055                 } else {
+1056                         fsnotify_open(f);
+1057                         fd_install(fd, f);
+1058                 }
+1059         }
+1060         putname(tmp);
+1061         return fd;
+1062 }
 ```
+사용중이지 않은 fd 확보
+
 
 
