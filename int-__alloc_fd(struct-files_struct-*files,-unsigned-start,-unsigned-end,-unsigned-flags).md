@@ -94,6 +94,23 @@
 ```
 files_fdtable함수를 이용해서 files_struct 구조체에 있는 fdtable을 받아옴
 비어있는 fd의 index를 가져옴 
-next_fd 👍 
+
 
 [[find_next_fd(fdt, fd)|unsigned int find_next_fd(struct fdtable *fdt, unsigned int start)]]
+
+
+```c
+514         /*
+515          * N.B. For clone tasks sharing a files structure, this test
+516          * will limit the total number of files that can be opened.
+517          */
+518         error = -EMFILE;
+519         if (fd >= end)
+520                 goto out;
+521
+522         error = expand_files(files, fd);
+523         if (error < 0)
+524                 goto out;
+525
+```
+너무 많은 파일이 열려있어 세팅된 fd값이 end값을 넘어가면 out으로 보내서 에러 return
