@@ -90,5 +90,5 @@ fd값을 비교하여 build_open_flags가 제대로 수행되었는지 확인한
 ```
 사용중이지 않은 fd 확보
 
-[[do_filp_open(dfd, tmp, &op)|struct file *do_filp_open(int dfd, struct filename *pathname, const struct open_flags *op)]]
+#### [[do_filp_open(dfd, tmp, &op)|struct file *do_filp_open(int dfd, struct filename *pathname, const struct open_flags *op)]]
 
