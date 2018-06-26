@@ -1,5 +1,5 @@
 
-
+## Code
 ```c
 /* /fs/namei.c */
 506 struct nameidata {
@@ -24,5 +24,9 @@
 525	unsigned	root_seq;
 526	int		dfd;
 527 };
-
 ```
+
+## Overview
+
+## Analysis
+#### parameters 
