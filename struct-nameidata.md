@@ -1,6 +1,7 @@
-/fs/namei.c
+
 
 ```c
+/* /fs/namei.c */
 506 struct nameidata {
 507	struct path	path;
 508	struct qstr	last;
