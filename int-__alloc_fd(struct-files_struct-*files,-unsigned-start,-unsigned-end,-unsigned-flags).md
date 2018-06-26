@@ -64,6 +64,7 @@
 ```
 
 ## Overview
+사용중이지 않은 fd를 bitmap 연산을 이용해서 앞쪽에서부터 확보
 
 ## Analysis
 #### parameters 
