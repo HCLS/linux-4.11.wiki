@@ -91,5 +91,5 @@
 추측)
 * [[get_unused_fd_flags(flags)|int get_unused_fd_flags(unsigned flags)]]를 이용해 사용중이지 않은 fd 확보
 * [[do_filp_open(dfd, tmp, &op)|struct file *do_filp_open(int dfd, struct filename *pathname, const struct open_flags *op)]]을 이용해서 file 이름을 기반으로 [[struct file|struct file]]을 생성
-* [[fd_install(fd,f)|]]를 이용하여 생성된 file의 주소값을 fd_array에 설치
+* [[fd_install(fd, f)|]]를 이용하여 생성된 file의 주소값을 fd_array에 설치
 
