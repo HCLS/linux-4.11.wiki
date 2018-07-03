@@ -13,11 +13,12 @@
 
 ## Overview
 
-> _Open routine 분석의 시작점이다._
+> _Open routine 분석의 시작점_
 
 
 ## Analysis
 
+* 인자로 받은 file 경로를 cwd로부터 찾아서 open한 뒤 fd를 리턴함
 
 #### parameters 
 ```c
