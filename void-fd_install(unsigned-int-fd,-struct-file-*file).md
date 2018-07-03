@@ -48,3 +48,14 @@
 627	__fd_install(current->files, fd, file);
 628 }
 ```
+
+## Overview
+
+## Analysis
+
+* [[file|struct file]] 구조체의 주소값을 [[files|struct files_struct]]->fdt->fd[fd]에 저장
+
+#### parameter
+* files : 설치할 fd array를 가지고 있는 [[files_struct|struct files_struct]] 구조체의 주소
+* fd : 설치할 fd 번호
+* file : 설치할 [[file|struct file]] 구조체의 주소
