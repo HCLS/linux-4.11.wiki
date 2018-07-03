@@ -41,7 +41,17 @@ struct file {
 ```
 
 ## Overview
+open된 file 관리
 
 ## Analysis
 
-#### Parameter
+* fu_llist : 
+* fu_rcuhead :
+* f_path : file 경로
+* f_inode : inode cache
+* f_op : 파일 operation
+* f_count : 참조 카운트
+* f_flags : flag
+* f_mode : open 모드
+* f_pos : file의 offset
+* f_mapping : 페이지 캐시 관리를 위한 address space
