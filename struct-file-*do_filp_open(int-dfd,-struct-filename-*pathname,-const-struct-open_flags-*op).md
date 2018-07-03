@@ -22,7 +22,7 @@
 ## Overview
 
 ## Analysis
-* [[set_nameidata(&nd, dfd, pathname)|]]경로 탐색을 위한 [[nameidata|struct nameidata]]를 준비함
+* [[set_nameidata(&nd, dfd, pathname)|static void set_nameidata(struct nameidata *p, int dfd, struct filename *name)]]경로 탐색을 위한 [[nameidata|struct nameidata]]를 준비함
 * [[path_openat(&nd, op, flags (or) LOOKUP_RCU)|static struct file *path_openat(struct nameidata *nd, const struct open_flags *op, unsigned flags)]]을 이용하여 해당 경로에 위치한 file을 open 함
 * [[restore_nameidata()|]]를 이용하여 task_struct가 원래 가지고 있던 nameidata를 복원함
 
