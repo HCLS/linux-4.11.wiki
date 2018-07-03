@@ -1,5 +1,26 @@
 ```c
 /* fs/file.c */
+
+584 /*
+585  * Install a file pointer in the fd array.
+586  *
+587  * The VFS is full of places where we drop the files lock between
+588  * setting the open_fds bitmap and installing the file in the file
+589  * array.  At any such point, we are vulnerable to a dup2() race
+590  * installing a file in the array before us.  We need to detect this and
+591  * fput() the struct file we are about to overwrite in this case.
+592  *
+593  * It should never happen - if we allow dup2() do it, _really_ bad things
+594  * will follow.
+595  *
+596  * NOTE: __fd_install() variant is really, really low-level; don't
+597  * use it unless you are forced to by truly lousy API shoved down
+598  * your throat.  'files' *MUST* be either current->files or obtained
+599  * by get_files_struct(current) done by whoever had given it to you,
+600  * or really bad things will happen.  Normally you want to use
+601 * fd_install() instead.
+602 */
+603
 604 void __fd_install(struct files_struct *files, unsigned int fd,
 605 		struct file *file)
 606 {
