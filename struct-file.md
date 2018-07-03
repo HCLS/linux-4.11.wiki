@@ -37,7 +37,6 @@
 869 #endif /* #ifdef CONFIG_EPOLL */
 870	struct address_space	*f_mapping;
 871 } __attribute__((aligned(4)));	/* lest something weird decides that 2 is OK */
-872
 ```
 
 ## Overview
