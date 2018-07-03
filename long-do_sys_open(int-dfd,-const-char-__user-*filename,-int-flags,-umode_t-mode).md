@@ -92,5 +92,7 @@ fd값을 비교하여 build_open_flags가 제대로 수행되었는지 확인한
 file 이름을 가지고 file을 오픈해서 struct file을 생성
 생성된 file의 주소값을 fd_array에 설치
 
+#### [[struct file|struct file]]
+
 #### [[do_filp_open(dfd, tmp, &op)|struct file *do_filp_open(int dfd, struct filename *pathname, const struct open_flags *op)]]
 
