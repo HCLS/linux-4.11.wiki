@@ -52,7 +52,8 @@
 1038         struct open_flags op;
 1039         int fd = build_open_flags(flags,mode,&op);
 ```
-file을 open할때 사용된 flags, mode에 대한 정보를 추출해서 가공한 뒤 [[op|struct open_flags]]의 필드를 채운다. 
+* file을 open할때 사용된 flags, mode에 대한 정보를 추출해서 가공함
+* [[op|struct open_flags]]의 필드를 채움
 
 
 
@@ -67,11 +68,9 @@ file을 open할때 사용된 flags, mode에 대한 정보를 추출해서 가공
 1046         if (IS_ERR(tmp))
 1047                 return PTR_ERR(tmp);
 ```
-fd값을 비교하여 build_open_flags가 제대로 수행되었는지 확인한다. 
+* fd값을 비교하여 build_open_flags가 제대로 수행되었는지 확인함
+* 유저영역으로부터 커널영역으로 file path를 복사함
 
-유저영역으로부터 커널영역으로 file path를 복사한다.
-
-#### [[int get_unused_fd_flags(unsigned flags)|int get_unused_fd_flags(unsigned flags)]]
 ```c
 1049         fd = get_unused_fd_flags(flags);
 1050         if (fd >= 0) {
@@ -88,9 +87,13 @@ fd값을 비교하여 build_open_flags가 제대로 수행되었는지 확인한
 1061         return fd;
 1062 }
 ```
-사용중이지 않은 fd 확보
-file 이름을 가지고 file을 오픈해서 struct file을 생성
-생성된 file의 주소값을 fd_array에 설치
+
+추측)
+* 사용중이지 않은 fd 확보
+* file 이름을 가지고 file을 오픈해서 struct file을 생성
+* 생성된 file의 주소값을 fd_array에 설치
+
+#### [[int get_unused_fd_flags(unsigned flags)|int get_unused_fd_flags(unsigned flags)]]
 
 #### [[struct file|struct file]]
 
