@@ -28,6 +28,8 @@
 
 ## Overview
 
+link_path_walk 함수의 컨텍스트. 탐색 작업에 필요한 정보가 저장됨
+
 ## Analysis
 
 ### Member
