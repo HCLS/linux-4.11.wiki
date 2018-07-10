@@ -15,8 +15,9 @@
 
 ## Overview
 
-## Analysis
+탐색에 필요한 정보를 저장하고 현재 task_struct의 nameidata를 백업한 뒤 대체함
 
 #### parameters
-* 
-* 
+* p : 탐색에 사용할 nameidata 구조체의 주소
+* dfd : 탐색을 시작하는 디렉토리의 fd
+* name : 찾고자 하는 파일의 경로
