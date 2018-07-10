@@ -1,5 +1,6 @@
-```c 
-586 static void restore_nameidata(void)
+```c  
+ fs/namei.c
+ 586 static void restore_nameidata(void)
  587 {
  588         struct nameidata *now = current->nameidata, *old = now->saved;
  589
