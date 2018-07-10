@@ -63,5 +63,9 @@
 ## Overview
 
 ## Analysis
+
 #### parameters 
-* void
+
+* nd : 경로탐색 작업의 컨텍스트
+* op : [[open_flags|struct open_flags]]
+* flags : 
