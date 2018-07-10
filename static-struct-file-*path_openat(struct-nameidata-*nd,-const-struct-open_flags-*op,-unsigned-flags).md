@@ -66,6 +66,8 @@ nameidata 정보를 기반으로 경로를 탐색하고 마지막 요소를 오�
 
 ## Analysis
 
+> _경로명 탐색은 본질적으로 nameidata 구조체를 설정하고, link_path_walk()를 호출하는 것이다._
+
 ```c
 3566         file = get_empty_filp();
 3567         if (IS_ERR(file))
