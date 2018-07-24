@@ -28,5 +28,6 @@
 
 ## Analysis
 
+[[do_dentry_open(file, d_backing_inode(dentry), NULL, cred)|static int do_dentry_open(struct file *f, struct inode *inode, int (*open)(struct inode *, struct file *), const struct cred *cred)]]
 
 #### parameters 
