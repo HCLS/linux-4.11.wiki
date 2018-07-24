@@ -32,6 +32,7 @@
 
 ## Overview
 
+* 경로명을 기반으로 open하고자 하는 파일을 탐색함. 탐색된 파일의 정보를 바탕으로 파일 구조체를 생성하고 주소값을 비어있는 파일 디스크립터 배열에 저장함. 저장된 파일 디스크립터 배열의 인덱스인 fd를 리턴함
 
 ## Analysis
 #### parameters
@@ -88,7 +89,6 @@
 1062 }
 ```
 
-추측)
 * [[get_unused_fd_flags(flags)|int get_unused_fd_flags(unsigned flags)]]를 이용해 사용중이지 않은 fd 확보
 * [[do_filp_open(dfd, tmp, &op)|struct file *do_filp_open(int dfd, struct filename *pathname, const struct open_flags *op)]]을 이용해서 file 이름을 기반으로 [[struct file|struct file]]을 생성
 * [[fd_install(fd, f)|void fd_install(unsigned int fd, struct file *file)]]를 이용하여 생성된 file의 주소값을 fd_array에 설치
