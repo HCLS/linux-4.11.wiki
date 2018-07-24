@@ -51,8 +51,6 @@
 
 ## Overview
 
-## Analysis
-
 * [[file|struct file]] 구조체의 주소값을 [[files|struct files_struct]]->fdt->fd[fd]에 저장
 
 #### parameter
