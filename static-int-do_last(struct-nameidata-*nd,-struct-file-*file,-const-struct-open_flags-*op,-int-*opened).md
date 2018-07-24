@@ -190,7 +190,7 @@
 
 #### parameters 
 
-* nd
-* file
-* op
-* opened
+* nd : 경로탐색 과정의 컨텍스트가 저장되어있는 nameidata
+* file : 정보를 저장할 파일 구조체의 포인터
+* op : open flags
+* opened : 
