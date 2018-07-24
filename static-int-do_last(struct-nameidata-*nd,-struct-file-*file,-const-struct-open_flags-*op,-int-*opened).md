@@ -1,7 +1,7 @@
 ## Code
 
 ```c
-fs/namei.c
+/* fs/namei.c */
 3289 /*
 3290  * Handle the last step of open()
 3291  */
