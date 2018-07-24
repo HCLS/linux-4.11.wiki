@@ -20,6 +20,7 @@
 ```
 
 ## Overview
+경로명과 플래그를 기반으로 open하고자 하는 파일을 찾아 파일 구조체를 생성하고 주소값을 반환함
 
 ## Analysis
 * [[set_nameidata(&nd, dfd, pathname)|static void set_nameidata(struct nameidata *p, int dfd, struct filename *name)]]경로 탐색을 위한 [[nameidata|struct nameidata]]를 준비함
