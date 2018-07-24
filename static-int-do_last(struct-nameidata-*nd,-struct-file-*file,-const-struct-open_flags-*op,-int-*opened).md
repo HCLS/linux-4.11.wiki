@@ -1,3 +1,5 @@
+## Code
+
 ```c
 fs/namei.c
 3289 /*
@@ -182,3 +184,13 @@ fs/namei.c
 3468 }
 ```
 
+## Overview
+
+## Analysis
+
+#### parameters 
+
+* nd
+* file
+* op
+* opened
