@@ -96,7 +96,7 @@ nameidata 정보를 기반으로 경로를 탐색하고 마지막 요소를 오�
   3582         }
   ```
 
-  * 그 외의 경우
+  * 그 외의 경우 : 일반적인 경우
   ```c
   3584         s = path_init(nd, flags);
   3585         if (IS_ERR(s)) {
@@ -114,26 +114,10 @@ nameidata 정보를 기반으로 경로를 탐색하고 마지막 요소를 오�
   3597         }
   3598         terminate_walk(nd);
   ```
-  여기서부터 👍 
+  1. link_path_walk 함수를 통해 nameidata를 갱신해가며 탐색을 진행함
+  2. do_last 함수를 통해 open의 마지막 과정을 진행함
 
-```c
-3599 out2:
-3600         if (!(opened & FILE_OPENED)) {
-3601                 BUG_ON(!error);
-3602                 put_filp(file);
-3603         }
-3604         if (unlikely(error)) {
-3605                 if (error == -EOPENSTALE) {
-3606                         if (flags & LOOKUP_RCU)
-3607                                 error = -ECHILD;
-3608                         else
-3609                                 error = -ESTALE;
-3610                 }
-3611                 file = ERR_PTR(error);
-3612         }
-3613         return file;
-3614 }
-```
+* out2 레이블에서 에러처리 후 리턴함
 
 #### parameters 
 
