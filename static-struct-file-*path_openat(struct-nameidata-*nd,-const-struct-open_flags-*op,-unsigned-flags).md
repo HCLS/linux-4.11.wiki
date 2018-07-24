@@ -115,7 +115,7 @@ nameidata 정보를 기반으로 경로를 탐색하고 마지막 요소를 오�
   3598         terminate_walk(nd);
   ```
   1. link_path_walk 함수를 통해 nameidata를 갱신해가며 탐색을 진행함
-  2. do_last 함수를 통해 open의 마지막 과정을 진행함
+  2. [[do_last|static int do_last(struct nameidata *nd, struct file *file, const struct open_flags *op, int *opened)]] 함수를 통해 open의 마지막 과정을 진행함
 
 * out2 레이블에서 에러처리 후 리턴함
 
