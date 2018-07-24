@@ -186,6 +186,7 @@
 
 ## Overview
 
+* lookup 관련 생략
 * may_open을 통해 권한 및 파일 타입 등을 확인하여 open 가능 여부를 판단함
 * [[vfs_open|int vfs_open(const struct path *path, struct file *file, const struct cred *cred)]]을 통해 파일을 오픈함
 
