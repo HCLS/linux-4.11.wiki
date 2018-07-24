@@ -188,6 +188,51 @@
 
 ## Analysis
 
+```c
+3316         if (!(open_flag & O_CREAT)) {
+3317                 if (nd->last.name[nd->last.len])
+3318                         nd->flags |= LOOKUP_FOLLOW | LOOKUP_DIRECTORY;
+3319                 /* we _can_ be in RCU mode here */
+3320                 error = lookup_fast(nd, &path, &inode, &seq);
+3321                 if (likely(error > 0))
+3322                         goto finish_lookup;
+3323
+3324                 if (error < 0)
+3325                         return error;
+3326
+3327                 BUG_ON(nd->inode != dir->d_inode);
+3328                 BUG_ON(nd->flags & LOOKUP_RCU);
+```
+
+* O_CREAT 플래그가 설정되어있지 않은 경우
+* 마지막 요소를 탐색하여 inode 정보를 채움
+  * 탐색에 성공하면 finish_lookup 레이블로 이동
+  * 탐색에 실패하면 에러 리턴
+
+```c
+3329         } else {
+3330                 /* create side of things */
+3331                 /*
+3332                  * This will *only* deal with leaving RCU mode - LOOKUP_JUMPED
+3333                  * has been cleared when we got to the last component we are
+3334                  * about to look up
+3335                  */
+3336                 error = complete_walk(nd);
+3337                 if (error)
+3338                         return error;
+3339
+3340                 audit_inode(nd->name, dir, LOOKUP_PARENT);
+3341                 /* trailing slashes? */
+3342                 if (unlikely(nd->last.name[nd->last.len]))
+3343                         return -EISDIR;
+3344         }
+```
+
+* 
+
+* O_CREAT 플래그가 설정된 경우
+* 
+
 #### parameters 
 
 * nd : 경로탐색 과정의 컨텍스트가 저장되어있는 nameidata
