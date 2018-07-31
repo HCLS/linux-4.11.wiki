@@ -2,6 +2,7 @@
 
 ```c
 /* fs/open.c */
+ 700 static int do_dentry_open(struct file *f, struct inode *inode, int (*open)(struct inode *, struct file *), const struct cred *cred)
  701 {
  702         static const struct file_operations empty_fops = {};
  703         int error;
