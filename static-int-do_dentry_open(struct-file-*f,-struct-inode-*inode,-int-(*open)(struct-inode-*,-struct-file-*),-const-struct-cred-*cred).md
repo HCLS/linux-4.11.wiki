@@ -1,6 +1,7 @@
 ## Code
 
 ```c
+/* fs/open.c */
  701 {
  702         static const struct file_operations empty_fops = {};
  703         int error;
