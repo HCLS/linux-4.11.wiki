@@ -29,7 +29,7 @@
  584         struct fd f = fdget_pos(fd);
  585         ssize_t ret = -EBADF;
 ```
-* [[fdget_pos|]]를 이용해 인자로 받은 fd값을 가진 file의 fd 구조체를 불러옴. ret 값을 초기화 시킴
+* [[fdget_pos|static inline struct fd fdget_pos(int fd)]]를 이용해 인자로 받은 fd값을 가진 file의 fd 구조체를 불러옴. ret 값을 초기화 시킴
 
 ```c
  587         if (f.file) {
@@ -44,7 +44,7 @@
 * fd를 제대로 불러왔으면 해당 파일의 pos를 [[file_pos_read|]]를 통해 불러옴. pos부터 read 시작
 * [[vfs_read|]]를 통해 읽음. read SYSTEMCALL의 핵심
 * vfs_read를 통해 읽은 크기만큼 [[file_pos_write|]] 함수를 통해 pos를 변경
-* [[fdput_pos]]를 통해 get 이전 상태로 복구 👍 
+* [[fdput_pos|static inline struct fd fdget_pos(int fd)]]를 통해 get 이전 상태로 복구 👍 
 
 
 ### Parameters
