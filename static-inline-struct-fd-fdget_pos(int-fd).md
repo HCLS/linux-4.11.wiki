@@ -27,4 +27,4 @@ __to_fd 함수를 통해 fd를 읽어옴
 * flag 확인 후 fdput을 실시
 
 ## Parameters
-* f : fdput을 실시할 [[struct fd|struct fd]]
+* f : fdput을 실시할 struct fd
