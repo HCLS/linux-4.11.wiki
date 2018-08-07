@@ -8,7 +8,7 @@
 ```
 
 ## Overview
-[[__to_fd|static inline struct fd __to_fd(unsigned long v)]] 함수를 통해 fd를 읽어옴 👍 
+* [[__to_fd|static inline struct fd __to_fd(unsigned long v)]]([[__fdget_pos(fd)|unsigned long __fdget_pos(unsigned int fd)]]) 함수를 통해 fd를 읽어옴 👍 
 
 ## Parameters
 * fd : 불러올 file의 fd 번호
