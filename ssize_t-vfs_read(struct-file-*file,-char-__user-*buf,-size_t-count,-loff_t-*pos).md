@@ -32,5 +32,20 @@
 
 ## Analysis
 
+```c
+460	ssize_t ret;
+461
+462	if (!(file->f_mode & FMODE_READ))
+463		return -EBADF;
+464	if (!(file->f_mode & FMODE_CAN_READ))
+465		return -EINVAL;
+```
+* read 가능한 file인지 확인(read 모드가 켜져있는지)
+* read method가 있는지 확인(read file operation이 있는지 ex) O_PATH = empty_opath)
+
+
 ## Parameters
-* 
+* *file : 읽을 파일
+* *buf : 읽을 파일을 저장할 버퍼
+* count : 읽어올 byte수
+* *pos : 읽기를 시작할 위치
