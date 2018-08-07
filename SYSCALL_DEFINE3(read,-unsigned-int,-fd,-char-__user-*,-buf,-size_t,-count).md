@@ -43,7 +43,7 @@
 ```
 * fd를 제대로 불러왔으면 해당 파일의 pos를 file_pos_read를 통해 불러옴. pos부터 read 시작
 * [[vfs_read|ssize_t vfs_read(struct file *file, char __user *buf, size_t count, loff_t *pos)]]를 통해 읽음. read SYSTEMCALL의 핵심
-* vfs_read를 통해 읽은 크기만큼 file_pos_write 함수를 통해 pos를 변경
+* [[vfs_read|ssize_t vfs_read(struct file *file, char __user *buf, size_t count, loff_t *pos)]]를 통해 읽은 크기만큼 file_pos_write 함수를 통해 pos를 변경
 * [[fdput_pos|static inline struct fd fdget_pos(int fd)]]를 통해 get 이전 상태로 복구 👍 (명확하지 않음)
 
 
