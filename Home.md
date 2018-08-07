@@ -12,7 +12,7 @@ HCLS는 리눅스 커널의 가상 파일 시스템과 일부 로컬 파일 시�
 
 ### VFS 루틴 별 정리
 * [[Open|SYSCALL_DEFINE3(open, const char __user *, filename, int, flags, umode_t, mode)]]
-* Read
+* [[Read|SYSCALL_DEFINE3(read, unsigned int, fd, char __user *, buf, size_t, count)]]
 * Write
 
 ## 스터디 프로토콜
