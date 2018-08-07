@@ -5,7 +5,17 @@
 65 {
 66 	return __to_fd(__fdget_pos(fd));
 67 }
-68
+```
+
+## Overview
+__to_fd 함수를 통해 fd를 읽어옴
+
+## Parameters
+* fd : 불러올 file의 fd 번호
+
+
+## Code
+```c
 69 static inline void fdput_pos(struct fd f)
 70 {
 71	if (f.flags & FDPUT_POS_UNLOCK)
@@ -13,10 +23,8 @@
 73	fdput(f);
 74 }
 ```
-
 ## Overview
-
-## Analysis
+* flag 확인 후 fdput을 실시
 
 ## Parameters
-* 
+* f : fdput을 실시할 [[struct fd | ]]
