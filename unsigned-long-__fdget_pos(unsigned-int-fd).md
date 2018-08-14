@@ -21,4 +21,4 @@
 ## Analysis
 
 ## Parameters
-* 
+* fd : 파일 디스크립터 번호
