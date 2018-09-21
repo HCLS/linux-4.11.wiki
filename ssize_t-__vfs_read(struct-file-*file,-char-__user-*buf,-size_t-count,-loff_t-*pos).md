@@ -14,8 +14,5 @@
 ```
 
 ## Overview 
-
-## Analysis
-
-## Parameters
-* 
+* 대다수의 로컬파일시스템은 file 오퍼레이션 중 read_iter를 구현하고 read는 구현하지 않음. 따라서 new_sync_read 함수를 통해 memory management 영역에서 page cache와 함께 상호작용함
+👍 new_sync_read 부터
