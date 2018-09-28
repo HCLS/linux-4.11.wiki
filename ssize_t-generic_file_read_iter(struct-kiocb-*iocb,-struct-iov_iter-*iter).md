@@ -1,0 +1,58 @@
+## Code
+
+``` c
+2023 ssize_t
+2024 generic_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+2025 {
+2026         struct file *file = iocb->ki_filp;
+2027         ssize_t retval = 0;
+2028         size_t count = iov_iter_count(iter);
+2029
+2030         if (!count)
+2031                 goto out; /* skip atime */
+2032
+2033         if (iocb->ki_flags & IOCB_DIRECT) {
+2034                 struct address_space *mapping = file->f_mapping;
+2035                 struct inode *inode = mapping->host;
+2036                 struct iov_iter data = *iter;
+2037                 loff_t size;
+2038
+2039                 size = i_size_read(inode);
+2040                 retval = filemap_write_and_wait_range(mapping, iocb->ki_pos,
+2041                                         iocb->ki_pos + count - 1);
+2042                 if (retval < 0)
+2043                         goto out;
+2044
+2045                 file_accessed(file);
+2046
+2047                 retval = mapping->a_ops->direct_IO(iocb, &data);
+2048                 if (retval >= 0) {
+2049                         iocb->ki_pos += retval;
+2050                         iov_iter_advance(iter, retval);
+2051                 }
+2052
+2053                 /*
+2054                  * Btrfs can have a short DIO read if we encounter
+2055                  * compressed extents, so if there was an error, or if
+2056                  * we've already read everything we wanted to, or if
+2057                  * there was a short read because we hit EOF, go ahead
+2058                  * and return.  Otherwise fallthrough to buffered io for
+2059                  * the rest of the read.  Buffered reads will not work for
+2060                  * DAX files, so don't bother trying.
+2061                  */
+2062                 if (retval < 0 || !iov_iter_count(iter) || iocb->ki_pos >= size ||
+2063                     IS_DAX(inode))
+2064                         goto out;
+2065         }
+2066
+2067         retval = do_generic_file_read(file, &iocb->ki_pos, iter, retval);
+2068 out:
+2069         return retval;
+2070 }
+```
+
+## Overview
+
+## Analysis
+
+## Parameter
