@@ -29,6 +29,7 @@
 ```
 
 ## Overview
+VFS 계층의 read operation 코어 함수. 파일을 원하는 크기만큼 읽어서 유저 영역의 버퍼에 값을 복사함
 
 ## Analysis
 
