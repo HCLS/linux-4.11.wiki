@@ -22,6 +22,16 @@
 ## Overview
 
 ## Analysis
+```c
+ 431         struct iovec iov = { .iov_base = buf, .iov_len = len };
+```
+값을 복사할 버퍼와 읽고자 하는 size로 하나의 iovec 구조체를 생성함. readv/writev와 같이 복수의 iovec를 사용하지 않는 일반적인 read/write의 경우에도 하나의 iovec를 사용하여 처리함
+
+```c
+ 436         init_sync_kiocb(&kiocb, filp);
+```
+kiocb 구조체에 대한 개념 정리 👍 
+kiocb 구조체에 읽고자 하는 파일 구조체의 주소값과 콜백 flags 값을 추출하여 저장함
 
 #### parameters 
 * filp: 읽을 파일 구조체의 주소값
