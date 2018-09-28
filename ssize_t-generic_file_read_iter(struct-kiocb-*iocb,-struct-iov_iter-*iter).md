@@ -1,6 +1,14 @@
 ## Code
 
 ``` c
+2015 /**
+2016  * generic_file_read_iter - generic filesystem read routine
+2017  * @iocb:       kernel I/O control block
+2018  * @iter:       destination for the data read
+2019  *
+2020  * This is the "read_iter()" routine for all filesystems
+2021  * that can use the page cache directly.
+2022  */
 2023 ssize_t
 2024 generic_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)
 2025 {
