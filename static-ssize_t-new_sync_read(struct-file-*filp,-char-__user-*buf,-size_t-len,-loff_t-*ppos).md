@@ -24,7 +24,7 @@
 ## Analysis
 
 #### parameters 
-* filp
-* buf
-* len
-* ppos
+* filp: 읽을 파일 구조체의 주소값
+* buf: 읽은 데이터를 복사할 유저 영역의 버퍼
+* len: 읽어올 byte 수
+* ppos: 읽기를 시작할 위치
