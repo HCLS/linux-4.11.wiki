@@ -30,6 +30,7 @@
 ```c
  436         init_sync_kiocb(&kiocb, filp);
 ```
+[[&kiocb|struct kiocb]]
 kiocb 구조체에 대한 개념 정리 👍 
 kiocb 구조체에 읽고자 하는 파일 구조체의 주소값과 콜백 flags 값을 추출하여 저장함
 
