@@ -47,7 +47,7 @@ kiocb 구조체에 읽고자 하는 파일 구조체의 주소값과 콜백 flag
 1728 }
 ```
 결국, [[read_iter(kio, iter)|ssize_t generic_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)]] 를 호출함.
-file->f_op->read_iter를 호출하나, file system을 mount할 때, read_iter가 구현되어 있으면 그 read_iter하고, 반대의 경우는 generic_file_read_iter를 사용함.
+file->f_op->read_iter를 호출하나, file system을 mount할 때, read_iter가 구현되어 있으면 그 read_iter하고, 반대의 경우는 generic_file_read_iter를 사용함. 이미 read_iter가 구현되어 있는 파일 시스템에는 EXT4, NFS, XFS 등임
 
 #### parameters 
 * filp: 읽을 파일 구조체의 주소값
