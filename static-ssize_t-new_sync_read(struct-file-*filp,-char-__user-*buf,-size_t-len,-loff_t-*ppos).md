@@ -34,6 +34,21 @@
 kiocb 구조체에 대한 개념 정리 👍 
 kiocb 구조체에 읽고자 하는 파일 구조체의 주소값과 콜백 flags 값을 추출하여 저장함
 
+```c
+ 440         ret = call_read_iter(filp, &kiocb, &iter);
+```
+
+코드가 간략해 따로 위키페이지를 만들지 않고 이 부분에서 설명함.
+```c
+/* include/linux/fs.h */
+1724 static inline ssize_t call_read_iter(struct file *file, struct kiocb *kio,
+1725 				     struct iov_iter *iter)
+1726 {
+1727 	return file->f_op->read_iter(kio, iter);
+1728 }
+```
+
+
 #### parameters 
 * filp: 읽을 파일 구조체의 주소값
 * buf: 읽은 데이터를 복사할 유저 영역의 버퍼
