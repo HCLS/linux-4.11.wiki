@@ -47,6 +47,7 @@ kiocb 구조체에 읽고자 하는 파일 구조체의 주소값과 콜백 flag
 1727 	return file->f_op->read_iter(kio, iter);
 1728 }
 ```
+결국, [[read_iter(kio, iter)|ssize_t generic_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)]] 를 호출함.
 
 
 #### parameters 
