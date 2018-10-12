@@ -64,4 +64,8 @@
 
 ## Analysis
 
+count가 0인 경우, 읽는 크기가 없는 경우이므로 종료함
+IOCB_DIRECT 플래그가 설정되어 있는 경우, 예외적인 동작을 하는 부분 👍 
+[[do_generic_file_read||static ssize_t do_generic_file_read( struct file *filp, loff_t *ppos, struct iov_iter *iter, ssize_t written)]]
+
 ## Parameter
