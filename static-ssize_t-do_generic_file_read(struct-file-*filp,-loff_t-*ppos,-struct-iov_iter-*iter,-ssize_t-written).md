@@ -258,6 +258,19 @@
 ```
 
 ## Overview
+페이지 캐시의 데이터를 읽어 유저 영역으로 복사함. 캐시가 적중하지 못한 경우 장치로부터 데이터를 읽어 페이지 캐시를 생성함
+
+* findpage
+  * find_get_page 함수를 통해 address_space 에서 맵핑된 페이지를 탐색하고 참조를 가져옴
+  * 캐시된 페이지가 없는 경우 page_cache_sync_readahead 함수를 통해 장치로부터 데이터를 readahead 방식으로 읽어 페이지를 캐시함
+  * readahead를 사용하지 않는 경우 no_cached_page 레이블로 이동
+* no_cached_page
+  * 새로운 페이지를 할당 받음
+  * readpage로 이동
+* readpage
+  * 장치로부터 데이터를 읽어 페이지를 캐시함
+* page_ok
+  * copy_page_to_iter 함수를 통해 유저 영역으로 복사함
 
 ## Analysis
 
