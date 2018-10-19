@@ -37,7 +37,7 @@ kiocb 구조체에 읽고자 하는 파일 구조체의 주소값과 콜백 flag
  440         ret = call_read_iter(filp, &kiocb, &iter);
 ```
 
-코드가 간략해 따로 위키페이지를 만들지 않고 이 부분에서 설명함.
+코드가 간략해 따로 위키페이지를 만들지 않고 이 부분에서 설명함
 ```c
 /* include/linux/fs.h */
 1724 static inline ssize_t call_read_iter(struct file *file, struct kiocb *kio,
@@ -46,8 +46,8 @@ kiocb 구조체에 읽고자 하는 파일 구조체의 주소값과 콜백 flag
 1727 	return file->f_op->read_iter(kio, iter);
 1728 }
 ```
-결국, [[read_iter(kio, iter)|ssize_t generic_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)]] 를 호출함.
-file->f_op->read_iter를 호출하나, file system을 mount할 때, read_iter가 구현되어 있으면 그 read_iter하고, 반대의 경우는 generic_file_read_iter를 사용함. 이미 read_iter가 구현되어 있는 파일 시스템은 EXT4, NFS, XFS 등임
+[[read_iter(kio, iter)|ssize_t generic_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)]] 를 호출함.
+로컬파일시스템이 read_iter를 구현한 경우 해당 read_iter 함수를 호출하고, 그렇지 않은 경우 VFS에 구현되어 있는 generic_read_iter를 호출함 (일반적으로 로컬파일시스템은 read_iter를 자체구현함)
 
 #### parameters 
 * filp: 읽을 파일 구조체의 주소값
