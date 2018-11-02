@@ -274,4 +274,13 @@
 
 ## Analysis
 
+```c
+1803 find_page:
+...
+1809                 page = find_get_page(mapping, index);
+```
+
+* [[find_get_page|static inline struct page *find_get_page(struct address_space *mapping, pgoff_t offset)]]
+함수를 통해 address_space 에서 맵핑된 페이지를 탐색하고 참조를 가져옴
+
 ## Parameter
