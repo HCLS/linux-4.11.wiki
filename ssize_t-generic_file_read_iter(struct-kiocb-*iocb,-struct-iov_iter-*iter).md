@@ -92,7 +92,7 @@ count가 0인 경우, 읽는 크기가 없는 경우이므로 종료함
 2065         }
 ```
 
-* Direct IO는 파일시스템의 블록단위(로컬파일시스템 생성 시 지정)가 아니라 디바이스의 블록단위 경계(보통 512 byte)에 대해서도 처리를 허용함. 로컬파일시스템에 구현된 direct_IO 함수를 통해 __blockdev_direct_IO 함수를 호출하며 이 때 파일시스템의 블록을 확인할 수 있는 ~_get_block 함수를 넘겨줌. __blockdev_direct_IO 함수는 ~_get_block 함수를 이용하여 프로세스 공간의 주소와 파일 오프셋(mapping)을 디바이스 블록 단위로 경계를 체크하고 필요한 자원을 lock 처리함 👍 (조금 더 볼 필요가 있음)
+* Direct IO는 파일시스템의 블록단위(로컬파일시스템 생성 시 지정)가 아니라 디바이스의 블록단위 경계(보통 512 byte)에 대해서도 처리를 허용함. 로컬파일시스템에 구현된 direct_IO 함수를 통해 __blockdev_direct_IO 함수를 호출하며 이 때 파일시스템의 블록을 확인할 수 있는 ~_get_block 함수를 넘겨줌. __blockdev_direct_IO 함수는 ~_get_block 함수를 이용하여 프로세스 공간의 주소와 파일 오프셋(mapping)을 디바이스 블록 단위로 경계를 체크하고 필요한 자원을 lock 처리함 👍 (ext2 파일시스템 기반으로 추후 분석)
 
 ```c
 2067         retval = do_generic_file_read(file, &iocb->ki_pos, iter, retval);
