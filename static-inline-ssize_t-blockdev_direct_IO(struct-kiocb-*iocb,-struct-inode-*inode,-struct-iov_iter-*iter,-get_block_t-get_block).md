@@ -1,7 +1,7 @@
 ## Code
 
 ```c
-include/linux/fs.h
+// include/linux/fs.h
 2865 static inline ssize_t blockdev_direct_IO(struct kiocb *iocb,
 2866                                          struct inode *inode,
 2867                                          struct iov_iter *iter,
@@ -11,7 +11,7 @@ include/linux/fs.h
 2871                         get_block, NULL, NULL, DIO_LOCKING | DIO_SKIP_HOLES);
 2872 }
 
-fs/direct-io.c
+// fs/direct-io.c
 1328 ssize_t __blockdev_direct_IO(struct kiocb *iocb, struct inode *inode,
 1329                              struct block_device *bdev, struct iov_iter *iter,
 1330                              get_block_t get_block,
