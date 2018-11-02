@@ -15,6 +15,9 @@ HCLS는 리눅스 커널의 가상 파일 시스템과 일부 로컬 파일 시�
 * [[Read|SYSCALL_DEFINE3(read, unsigned int, fd, char __user *, buf, size_t, count)]]
 * Write
 
+### 로컬파일시스템 정리
+* [[ext2|ext2]]
+
 ## 스터디 프로토콜
 * 한번에 한 함수(depth)씩 정리
   * 다음 depth의 주석까지만 확인 허용
