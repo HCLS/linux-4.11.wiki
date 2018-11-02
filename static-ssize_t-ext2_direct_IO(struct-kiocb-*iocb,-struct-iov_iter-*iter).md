@@ -26,4 +26,7 @@ fs/ext2/inode.c
 
 ## Analysis
 
+* [[ext2_get_block|int ext2_get_block(struct inode *inode, sector_t iblock, struct buffer_head *bh_result, int create)]]
+* [[blockdev_direct_IO|static inline ssize_t blockdev_direct_IO(struct kiocb *iocb, struct inode *inode, struct iov_iter *iter, get_block_t get_block)]]
+
 ## Parameter
