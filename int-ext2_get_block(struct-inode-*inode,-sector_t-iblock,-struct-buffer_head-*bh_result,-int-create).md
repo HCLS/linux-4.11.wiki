@@ -29,5 +29,6 @@ fs/ext2/inode.c
 ## Overview
 
 ## Analysis
+[[ext2_get_blocks|static int ext2_get_blocks(struct inode *inode, sector_t iblock, unsigned long maxblocks, u32 *bno, bool *new, bool *boundary, int create)]]
 
 ## Parameter
