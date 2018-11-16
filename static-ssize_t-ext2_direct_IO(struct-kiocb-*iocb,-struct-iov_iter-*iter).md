@@ -23,10 +23,5 @@ fs/ext2/inode.c
 ```
 
 ## Overview
+* (ext2로 설명) VFS 함수인 [[blockdev_direct_IO|static inline ssize_t blockdev_direct_IO(struct kiocb *iocb, struct inode *inode, struct iov_iter *iter, get_block_t get_block)]]가 디바이스 블록단위 경계까지 맞춰줄 수 있도록 [[ext2_get_block|int ext2_get_block(struct inode *inode, sector_t iblock, struct buffer_head *bh_result, int create)]] 함수 포인터를 인자로 사용함
 
-## Analysis
-
-* [[ext2_get_block|int ext2_get_block(struct inode *inode, sector_t iblock, struct buffer_head *bh_result, int create)]]
-* [[blockdev_direct_IO|static inline ssize_t blockdev_direct_IO(struct kiocb *iocb, struct inode *inode, struct iov_iter *iter, get_block_t get_block)]]
-
-## Parameter
