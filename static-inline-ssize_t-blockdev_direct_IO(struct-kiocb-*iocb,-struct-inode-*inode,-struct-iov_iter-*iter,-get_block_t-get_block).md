@@ -36,7 +36,5 @@
 ```
 
 ## Overview
-
-## Analysis
-
-## Parameter
+* prefetch 생략
+* [[do_blockdev_direct_IO|do_blockdev_direct_IO(struct kiocb *iocb, struct inode *inode, struct block_device *bdev, struct iov_iter *iter, get_block_t get_block, dio_iodone_t end_io, dio_submit_t submit_io, int flags)]] 호출
