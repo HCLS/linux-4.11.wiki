@@ -249,6 +249,8 @@
 ```
 
 ## Overview
+* sdio 정보를 채우고 이를 기반으로 direct IO를 수행함
+
 * Caller의 초기 prefetching에 충분한 시간이 절대적으로 필요하지 않은 경우 bdev에 대한 참조를 피함
 * 길이 0을 읽는 IO 요청은 0을 리턴함
 * 믿거나 말거나, page 배열을 0으로 초기화하는 것은 0.5%의 데이터베이스 성능 저하를 유발하므로 필요한 경우에 한해서 초기화 함
@@ -260,7 +262,7 @@
 * fs-block-size의 일부만 쓰여진 경우 나머지 부분을 0으로 초기화 함
 * EOF인 경우 short IO를 반환하고 가지고 있던 page를 release 함
 * 모든 블록 조회가 수행됨. READ 요청의 경우 i_mutex를 초기화하여 초기화되지 않은 블록을 찾는 것을 방지 할 수 있음
-
+* bio 완료를 기다리지 않아도 되는 유일한 경우는 부분 aio_read 혹은 전체 aio_write를 수행하는 경우임. 이 경우 bio 완료가 aio_complete역시 호출함. 유일하게 aio_complete를 안전하게 호출할 수 있는 때는 -EIOCBQUEUED가 반환되었을 경우임. 이 코드블록에서만 -EIOCBQUEUE가 반환될 수 있음
 
 ## Analysis
 
