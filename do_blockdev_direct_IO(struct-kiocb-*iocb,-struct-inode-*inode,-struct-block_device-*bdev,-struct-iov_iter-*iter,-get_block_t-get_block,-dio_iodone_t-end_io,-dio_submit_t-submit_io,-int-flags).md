@@ -253,8 +253,7 @@ Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣
 
 * Caller의 초기 prefetching에 충분한 시간이 절대적으로 필요하지 않은 경우 bdev에 대한 참조를 피함
 * 길이 0을 읽는 IO 요청은 0을 리턴함
-* 믿거나 말거나, page 배열을 0으로 초기화하는 것은 0.5%의 데이터베이스 성능 저하를 유발하므로 필요한 경우에 한해서 초기화 함
-* 샘플링한 i_size 값이 EOF를 넘는지 검사함
+* 읽기모드인 경우 i_size 값이 EOF를 넘는지 검사함
 * 어떤 파일시스템은 파일을 이어쓰는 경우 데이터 기록이 완료되기전에 i_size를 업데이트 함. 이 경우 비동기 쓰기를 요구하는 경우에도 I/O 완료를 기다림
 * 비동기 O_SYNC(파일의 데이터와 메타데이터가 저장장치에 기록되는것을 보장) 플래그로 오픈한 파일에 기록하는 경우 fsync를 수행을 위해 workqueue에서의 완료를 지연시킴
 * inode의 i_dio_count는 I/O 완료시에 감소됨
@@ -273,6 +272,22 @@ Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣
 1145                 goto out;
 ```
 * dio 구조체를 할당받음
-* dio 구조체는 직접 전송 요청을 처리하기 위한 정보를 담고 있음
+* dio (device IO) 구조체에 직접 전송 요청을 처리하기 위한 정보가 저장됨 
+
+```c
+1172         /* Once we sampled i_size check for reads beyond EOF */
+1173         dio->i_size = i_size_read(inode);
+1174         if (iov_iter_rw(iter) == READ && offset >= dio->i_size) {
+1175                 if (dio->flags & DIO_LOCKING)
+1176                         inode_unlock(inode);
+1177                 kmem_cache_free(dio_cache, dio);
+1178                 retval = 0;
+1179                 goto out;
+1180         }
+```
+* dio->i_size에 파일 크기를 복사함
+* 읽기모드이며 offset이 파일 사이즈보다 크거나 같은 경우 자원을 반환하고 리턴함
+
+```c
 
 ## Parameters
