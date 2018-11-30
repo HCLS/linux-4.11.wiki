@@ -254,7 +254,6 @@ Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣
 * Caller의 초기 prefetching에 충분한 시간이 절대적으로 필요하지 않은 경우 bdev에 대한 참조를 피함
 * 길이 0을 읽는 IO 요청은 0을 리턴함
 * 읽기모드인 경우 i_size 값이 EOF를 넘는지 검사함
-* 어떤 파일시스템은 파일을 이어쓰는 경우 데이터 기록이 완료되기전에 i_size를 업데이트 함. 이 경우 비동기 쓰기를 요구하는 경우에도 I/O 완료를 기다림
 * 비동기 O_SYNC(파일의 데이터와 메타데이터가 저장장치에 기록되는것을 보장) 플래그로 오픈한 파일에 기록하는 경우 fsync를 수행을 위해 workqueue에서의 완료를 지연시킴
 * inode의 i_dio_count는 I/O 완료시에 감소됨
 * 정렬되지 않은 버퍼의 경우 첫 번째와 마지막 블록을 0으로 초기화해야하기 때문에 2개 이상의 page가 필요할 수도 있음
@@ -289,5 +288,24 @@ Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣
 * 읽기모드이며 offset이 파일 사이즈보다 크거나 같은 경우 자원을 반환하고 리턴함
 
 ```c
+1204         /*
+1205          * For AIO O_(D)SYNC writes we need to defer completions to a workqueue
+1206          * so that we can call ->fsync.
+1207          */
+1208         if (dio->is_async && iov_iter_rw(iter) == WRITE &&
+1209             ((iocb->ki_filp->f_flags & O_DSYNC) ||
+1210              IS_SYNC(iocb->ki_filp->f_mapping->host))) {
+1211                 retval = dio_set_defer_completion(dio);
+1212                 if (retval) {
+1213                         /*
+1214                          * We grab i_mutex only for reads so we don't have
+1215                          * to release it here
+1216                          */
+1217                         kmem_cache_free(dio_cache, dio);
+1218                         goto out;
+1219                 }
+1220         }
+```
+* 👍  여기서 부터
 
 ## Parameters
