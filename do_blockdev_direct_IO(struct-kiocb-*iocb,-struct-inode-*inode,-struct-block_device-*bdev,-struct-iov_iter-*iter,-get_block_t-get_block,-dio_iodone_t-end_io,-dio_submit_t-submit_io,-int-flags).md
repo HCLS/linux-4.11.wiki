@@ -249,7 +249,7 @@
 ```
 
 ## Overview
-Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣어 작업용으로 사용함. dio, sdio 구조체를 인자로 do_direct_IO 함수를 호출하며 반환값에 따른 종료 처리까지 담당함. 일반적으로 bio 요청의 완료를 기다리지만, 부분적으로 비동기 읽기를 수행하거나 전체 비동기 쓰기를 수행하는 경우 bio 요청의 완료를 기다리지 않고 -EIOCBQUEUED를 반환함. 이 경우 bio 요청이 완료되며 aio_complete를 호출하여 비동기 IO에 관한 종료 처리를 함
+Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣어 작업용으로 사용함. dio, sdio 구조체를 인자로 [do_direct_IO|static int do_direct_IO(struct dio *dio, struct dio_submit *sdio, struct buffer_head *map_bh)] 함수를 호출하며 반환값에 따른 종료 처리까지 담당함. 일반적으로 bio 요청의 완료를 기다리지만, 부분적으로 비동기 읽기를 수행하거나 전체 비동기 쓰기를 수행하는 경우 bio 요청의 완료를 기다리지 않고 -EIOCBQUEUED를 반환함. 이 경우 bio 요청이 완료되며 aio_complete를 호출하여 비동기 IO에 관한 종료 처리를 함
 
 * Caller의 초기 prefetching에 충분한 시간이 절대적으로 필요하지 않은 경우 bdev에 대한 참조를 피함
 * 길이 0을 읽는 IO 요청은 0을 리턴함
