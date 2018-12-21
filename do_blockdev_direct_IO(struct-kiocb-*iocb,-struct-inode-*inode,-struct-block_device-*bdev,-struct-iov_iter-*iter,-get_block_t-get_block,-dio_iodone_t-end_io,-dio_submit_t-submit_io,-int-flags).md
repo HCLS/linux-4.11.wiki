@@ -307,6 +307,7 @@ Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣
 1220         }
 ```
 * O_(D)SYNC 모드로 비동기 쓰기 IO를 수행하는 경우 dio_set_defer_completion(dio)을 호출하여 dio 컨텍스트에 defer_completion 플래그를 true로 설정함. 추후 dio_bio_end_aio 함수에서 완료 처리를 수행하는데 dio->defer_completion이 설정되어있는 경우 바로 dio_complete 함수를 호출하지 않고 슈퍼블록의 s_dio_done_wq 워크큐에 dio를 푸쉬하여 완료를 지연시킴. dio의 완료가 지연됨으로 인해 fsync를 호출할 수 있게 되어 메타데이터가 완전히 디스크에 기록된 후 완료를 수행시킬 수 있음
+
 👍 O_DIRECT || O_(D)SYNC 를 하는 경우는 무엇인가? 메타데이터도 동기화시켜주는게 목적이라면, O_DIRECT만 하는 경우 메타데이터는 디스크에 반영이 바로 안되는 것인가? 주석에 나와있는 fsync 콜은 언제 되는것인가?
 
 ## Parameters
