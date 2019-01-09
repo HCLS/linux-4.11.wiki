@@ -354,6 +354,6 @@ Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣
 1269                 retval = 0;
 1270         }
 ```
-* [[do_direct_IO|static int do_direct_IO(struct dio *dio, struct dio_submit *sdio, struct buffer_head *map_bh)]]
+* [[do_direct_IO|static int do_direct_IO(struct dio *dio, struct dio_submit *sdio, struct buffer_head *map_bh)]] 
 
 ## Parameters
