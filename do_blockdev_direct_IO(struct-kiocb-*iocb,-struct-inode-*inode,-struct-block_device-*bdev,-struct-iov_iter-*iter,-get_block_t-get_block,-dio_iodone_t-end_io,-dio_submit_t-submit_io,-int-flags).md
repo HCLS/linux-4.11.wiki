@@ -1,5 +1,5 @@
 ```c
-/fs/direct-io.c
+/* /fs/direct-io.c */
 1081 /*
 1082  * This is a library function for use by filesystem drivers.
 1083  *
@@ -308,5 +308,37 @@ Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣
 ```
 * O_(D)SYNC 모드로 비동기 쓰기 IO를 수행하는 경우 dio_set_defer_completion(dio)을 호출하여 dio 컨텍스트에 defer_completion 플래그를 true로 설정함. 추후 dio_bio_end_aio 함수에서 완료 처리를 수행하는데 dio->defer_completion이 설정되어있는 경우 바로 dio_complete 함수를 호출하지 않고 슈퍼블록의 s_dio_done_wq 워크큐에 dio를 푸쉬하여 완료를 지연시킴. dio의 완료가 지연됨으로 인해 fsync를 호출할 수 있게 됨. 
   * O_DIRECT는 커널 페이지 캐시를 bypass하고, O_(D)SYNC를 설정하여 fsync를 호출하면 디스크 캐시의 내용까지 flush함
+
+```c
+1222         /*
+1223          * Will be decremented at I/O completion time.
+1224          */
+1225         if (!(dio->flags & DIO_SKIP_DIO_COUNT))
+1226                 inode_dio_begin(inode);
+1227
+1228         retval = 0;
+1229         sdio.blkbits = blkbits;
+1230         sdio.blkfactor = i_blkbits - blkbits;
+1231         sdio.block_in_file = offset >> blkbits;
+1232
+1233         sdio.get_block = get_block;
+1234         dio->end_io = end_io;
+1235         sdio.submit_io = submit_io;
+1236         sdio.final_block_in_bio = -1;
+1237         sdio.next_block_for_io = -1;
+1238
+1239         dio->iocb = iocb;
+1240
+1241         spin_lock_init(&dio->bio_lock);
+1242         dio->refcount = 1;
+1243
+1244         dio->should_dirty = (iter->type == ITER_IOVEC);
+1245         sdio.iter = iter;
+1246         sdio.final_block_in_request =
+1247                 (offset + iov_iter_count(iter)) >> blkbits;
+1248
+```
+* inode_dio_begin을 통해 inode의 i_dio_count값을 증가시킴
+* dio와 sdio 구조체에 정보를 채워 넣음
 
 ## Parameters
