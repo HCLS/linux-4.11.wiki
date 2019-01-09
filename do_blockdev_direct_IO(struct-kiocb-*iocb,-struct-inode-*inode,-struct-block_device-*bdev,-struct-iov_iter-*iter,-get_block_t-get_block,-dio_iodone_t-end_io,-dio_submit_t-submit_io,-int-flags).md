@@ -341,4 +341,19 @@ Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣
 * inode_dio_begin을 통해 inode의 i_dio_count값을 증가시킴
 * dio와 sdio 구조체에 정보를 채워 넣음
 
+```c
+1260         retval = do_direct_IO(dio, &sdio, &map_bh);
+1261         if (retval)
+1262                 dio_cleanup(dio, &sdio);
+1263
+1264         if (retval == -ENOTBLK) {
+1265                 /*
+1266                  * The remaining part of the request will be
+1267                  * be handled by buffered I/O when we return
+1268                  */
+1269                 retval = 0;
+1270         }
+```
+* [[do_direct_IO|static int do_direct_IO(struct dio *dio, struct dio_submit *sdio, struct buffer_head *map_bh)]]
+
 ## Parameters
