@@ -307,6 +307,6 @@ Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣
 1220         }
 ```
 * O_(D)SYNC 모드로 비동기 쓰기 IO를 수행하는 경우 dio_set_defer_completion(dio)을 호출하여 dio 컨텍스트에 defer_completion 플래그를 true로 설정함. 추후 dio_bio_end_aio 함수에서 완료 처리를 수행하는데 dio->defer_completion이 설정되어있는 경우 바로 dio_complete 함수를 호출하지 않고 슈퍼블록의 s_dio_done_wq 워크큐에 dio를 푸쉬하여 완료를 지연시킴. dio의 완료가 지연됨으로 인해 fsync를 호출할 수 있게 됨. 
-** O_DIRECT는 커널 페이지 캐시를 bypass하고, O_(D)SYNC를 설정하여 fsync를 호출하면 디스크 캐시의 내용까지 flush함
+  * O_DIRECT는 커널 페이지 캐시를 bypass하고, O_(D)SYNC를 설정하여 fsync를 호출하면 디스크 캐시의 내용까지 flush함
 
 ## Parameters
