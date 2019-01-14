@@ -76,6 +76,7 @@
 ```
 
 ## Overview
+[[dio_send_cur_page|static inline int dio_send_cur_page(struct dio *dio, struct dio_submit *sdio, struct buffer_head *map_bh)]]
 [[dio_bio_submit|static inline void dio_bio_submit(struct dio *dio, struct dio_submit *sdio)]]
 
 ## Analysis
