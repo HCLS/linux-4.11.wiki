@@ -173,6 +173,6 @@
 bio 구조체는 IO를 수행할 디바이스의 블록 정보와 데이터를 메모리에 저장하기 위한 메모리 영역의 정보를 포함. bio는 블록장치의 물리적으로 연속된 영역을 단위로 생성됨. 이 함수는 bio 구조체의 정보를 채워넣고 발행하는 함수임. 프로세스 공간의 페이지를 1개씩 처리하며 이것이 제일 큰 루프가 됨. 이 루프 안에서 get_blocks 함수를 호출하여 장치의 블록 번호를 구하고 블록이 연속된 구간을 1개의 bio 구조체로 만듬
 
 ## Analysis
-* 👍
+* [[submit_page_section|static inline int submit_page_section(struct dio *dio, struct dio_submit *sdio, struct page *page, unsigned offset, unsigned len, sector_t blocknr, struct buffer_head *map_bh)]]
 
 ## Parameters
