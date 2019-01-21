@@ -113,10 +113,39 @@
 ```
 
 ## Overview
-[[bio|struct bio]]
-* DirectIO 여기까지
+* 상위 계층의 요청인 [[bio|struct bio]]를 병합 및 재배치하고 q->make_request_fn 함수를 통해 request 구조체의 할당 및 큐잉을 함
 
 ## Analysis
+```c
+1976         /*
+1977          * bio_list_on_stack[0] contains bios submitted by the current
+1978          * make_request_fn.
+1979          * bio_list_on_stack[1] contains bios that were submitted before
+1980          * the current make_request_fn, but that haven't been processed
+1981          * yet.
+1982          */
+1983         struct bio_list bio_list_on_stack[2];
+```
+* I/O 스케줄링을 위한 bio_list 공간을 확보함
+  * bio_list_on_stack[0]: 현재 제출된 bio 리스트
+  * bio_list_on_stack[1]: 과거에 제출되었지만 아직 처리되지 못한 bio 리스트
 
+```c
+1989         /*
+1990          * We only want one ->make_request_fn to be active at a time, else
+1991          * stack usage with stacked devices could be a problem.  So use
+1992          * current->bio_list to keep a list of requests submited by a
+1993          * make_request_fn function.  current->bio_list is also used as a
+1994          * flag to say if generic_make_request is currently active in this
+1995          * task or not.  If it is NULL, then no make_request is active.  If
+1996          * it is non-NULL, then a make_request is active, and new requests
+1997          * should be added at the tail
+1998          */
+1999         if (current->bio_list) {
+2000                 bio_list_add(&current->bio_list[0], bio);
+2001                 goto out;
+2002         }
+```
+👍 current->bio_list 가 null이면 generic_make_request가 재귀적으로 호출된 경우이므로 bio_list_on_stack[0]: 현재 제출된 bio 리스트에 bio를 추가하고 끝냄. 여러 장치를 하나의 장치처럼 쓰는 등 몇몇 특수한 경우에 재귀적으로 호출됨. 여기서부터 다시 정리
 
 ## Parameters
