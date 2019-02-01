@@ -73,11 +73,12 @@
 ```
 
 ## Overview
-파일시스템과 블록 디바이스층의 인터페이스
+* 파일시스템과 블록 디바이스층의 인터페이스
+* 단방향 연결 리스트로 bio list가 구성됨
 
 ## Analysis
 * bi_bdev: 블록 장치
 * bi_io_vec: bio_vec 리스트
 * bi_vcnt: bio_vec 개수
 * bi_end_io: 요청의 결과를 비동기적으로 전달하기 위한 콜백 함수 
-* bi_next: request 구조체에서의 연결용 링크, 단방향 연결 리스트로 구성됨
+* bi_next: request 구조체에서의 연결용 링크
