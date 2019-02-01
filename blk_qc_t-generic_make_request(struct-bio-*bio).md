@@ -204,6 +204,6 @@ current->bio_list 가 null이 아니면 generic_make_request가 재귀적으로 
 2052         } while (bio);
 ```
 * bio가 NULL이 아니면 반복 수행함
-* 
+* 👍  make_request_fn 함수에서 IO 스케줄러에 의해 요청이 병합 및 스케줄링 된다. 현재 이 함수는 bio 요청을 단순 병합 재배치하여 디바이스 레이어로 내려보내주는 것 정도로 생각하면 될 듯. 여기서부터 계속 정리
 
 ## Parameters
