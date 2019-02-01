@@ -203,5 +203,7 @@ current->bio_list 가 null이 아니면 generic_make_request가 재귀적으로 
 2051                 bio = bio_list_pop(&bio_list_on_stack[0]);
 2052         } while (bio);
 ```
+* bio가 NULL이 아니면 반복 수행함
+* 
 
 ## Parameters
