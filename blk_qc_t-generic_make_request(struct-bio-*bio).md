@@ -148,4 +148,25 @@
 ```
 current->bio_list 가 null이 아니면 generic_make_request가 재귀적으로 호출된 경우이므로 bio_list_on_stack[0]: 현재 제출된 bio 리스트에 bio를 추가하고 끝냄. 여러 장치를 하나의 장치처럼 쓰는 등 몇몇 특수한 경우에 재귀적으로 호출됨. 여기서부터 다시 정리
 
+```c
+2004         /* following loop may be a bit non-obvious, and so deserves some
+2005          * explanation.
+2006          * Before entering the loop, bio->bi_next is NULL (as all callers
+2007          * ensure that) so we have a list with a single bio.
+2008          * We pretend that we have just taken it off a longer list, so
+2009          * we assign bio_list to a pointer to the bio_list_on_stack,
+2010          * thus initialising the bio_list of new bios to be
+2011          * added.  ->make_request() may indeed add some more bios
+2012          * through a recursive call to generic_make_request.  If it
+2013          * did, we find a non-NULL value in bio_list and re-enter the loop
+2014          * from the top.  In this case we really did just take the bio
+2015          * of the top of the list (no pretending) and so remove it from
+2016          * bio_list, and call into ->make_request() again.
+2017          */
+2018         BUG_ON(bio->bi_next);
+2019         bio_list_init(&bio_list_on_stack[0]);
+2020         current->bio_list = bio_list_on_stack;
+```
+* bio_list_on_stack을 초기화하고 현재 task_struct의 bio_list에 그 주소값을 저장함
+
 ## Parameters
