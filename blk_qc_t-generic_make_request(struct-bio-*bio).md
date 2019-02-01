@@ -169,4 +169,39 @@ current->bio_list 가 null이 아니면 generic_make_request가 재귀적으로 
 ```
 * bio_list_on_stack을 초기화하고 현재 task_struct의 bio_list에 그 주소값을 저장함
 
+```c
+2021         do {
+2022                 struct request_queue *q = bdev_get_queue(bio->bi_bdev);
+2023
+2024                 if (likely(blk_queue_enter(q, false) == 0)) {
+2025                         struct bio_list lower, same;
+2026
+2027                         /* Create a fresh bio_list for all subordinate requests */
+2028                         bio_list_on_stack[1] = bio_list_on_stack[0];
+2029                         bio_list_init(&bio_list_on_stack[0]);
+2030                         ret = q->make_request_fn(q, bio);
+2031
+2032                         blk_queue_exit(q);
+2033
+2034                         /* sort new bios into those for a lower level
+2035                          * and those for the same level
+2036                          */
+2037                         bio_list_init(&lower);
+2038                         bio_list_init(&same);
+2039                         while ((bio = bio_list_pop(&bio_list_on_stack[0])) != NULL)
+2040                                 if (q == bdev_get_queue(bio->bi_bdev))
+2041                                         bio_list_add(&same, bio);
+2042                                 else
+2043                                         bio_list_add(&lower, bio);
+2044                         /* now assemble so we handle the lowest level first */
+2045                         bio_list_merge(&bio_list_on_stack[0], &lower);
+2046                         bio_list_merge(&bio_list_on_stack[0], &same);
+2047                         bio_list_merge(&bio_list_on_stack[0], &bio_list_on_stack[1]);
+2048                 } else {
+2049                         bio_io_error(bio);
+2050                 }
+2051                 bio = bio_list_pop(&bio_list_on_stack[0]);
+2052         } while (bio);
+```
+
 ## Parameters
