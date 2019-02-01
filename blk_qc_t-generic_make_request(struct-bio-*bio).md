@@ -146,6 +146,6 @@
 2001                 goto out;
 2002         }
 ```
-👍 current->bio_list 가 null이 아니면 generic_make_request가 재귀적으로 호출된 경우이므로 bio_list_on_stack[0]: 현재 제출된 bio 리스트에 bio를 추가하고 끝냄. 여러 장치를 하나의 장치처럼 쓰는 등 몇몇 특수한 경우에 재귀적으로 호출됨. 여기서부터 다시 정리
+current->bio_list 가 null이 아니면 generic_make_request가 재귀적으로 호출된 경우이므로 bio_list_on_stack[0]: 현재 제출된 bio 리스트에 bio를 추가하고 끝냄. 여러 장치를 하나의 장치처럼 쓰는 등 몇몇 특수한 경우에 재귀적으로 호출됨. 여기서부터 다시 정리
 
 ## Parameters
