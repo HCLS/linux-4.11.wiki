@@ -205,6 +205,6 @@ current->bio_list 가 null이 아니면 generic_make_request가 재귀적으로 
 ```
 * bio가 NULL이 아니면 반복 수행함
 * make_request_fn 함수를 호출하면, block/blk-md.c에 있는 blk_mq_make_request(멀티큐)나 blk_sq_make_request(싱글큐)가 실제로 호출됨. 이 함수들 안에서 elevator 처리 및 request 구조체의 할당과 큐잉을 함
-  *   
+  * ?
 
 ## Parameters
