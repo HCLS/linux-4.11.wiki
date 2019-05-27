@@ -265,6 +265,22 @@ Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣
 ## Analysis
 
 ```c
+1130         if (align & blocksize_mask) {
+1131                 if (bdev)
+1132                         blkbits = blksize_bits(bdev_logical_block_size(bdev));
+1133                 blocksize_mask = (1 << blkbits) - 1;
+1134                 if (align & blocksize_mask)
+1135                         goto out;
+1136         }
+```
+* align을 디바이스 블록 사이즈와 마스킹하여 정렬 여부 검사
+* align: user 영역 버퍼 주소 + 읽기/쓰기할 데이터 크기 + 파일 오프셋
+* 아래 항목 모두 디바이스 블록 단위로 정렬되어 있지 않으면, direct IO를 허용하지 않음
+** user 영역 버퍼의 주소
+** 읽기/쓰기할 데이터 크기
+** 파일 오프셋
+
+```c
 1142         dio = kmem_cache_alloc(dio_cache, GFP_KERNEL);
 1143         retval = -ENOMEM;
 1144         if (!dio)
