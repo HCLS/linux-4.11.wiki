@@ -249,18 +249,8 @@
 ```
 
 ## Overview
-Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣어 작업용으로 사용함. dio, sdio 구조체를 인자로 [[do_direct_IO|static int do_direct_IO(struct dio *dio, struct dio_submit *sdio, struct buffer_head *map_bh)]] 함수를 호출하며 반환값에 따른 종료 처리까지 담당함. 일반적으로 bio 요청의 완료를 기다리지만, 부분적으로 비동기 읽기를 수행하거나 전체 비동기 쓰기를 수행하는 경우 bio 요청의 완료를 기다리지 않고 -EIOCBQUEUED를 반환함. 이 경우 bio 요청이 완료되며 aio_complete를 호출하여 비동기 IO에 관한 종료 처리를 함
-
-* Caller의 초기 prefetching에 충분한 시간이 절대적으로 필요하지 않은 경우 bdev에 대한 참조를 피함
-* 길이 0을 읽는 IO 요청은 0을 리턴함
-* 읽기모드인 경우 i_size 값이 EOF를 넘는지 검사함
-* 비동기 O_SYNC(파일의 데이터와 메타데이터가 저장장치에 기록되는것을 보장) 플래그로 오픈한 파일에 기록하는 경우 fsync를 수행을 위해 workqueue에서의 완료를 지연시킴
-* inode의 i_dio_count는 I/O 완료시에 감소됨
-* 정렬되지 않은 버퍼의 경우 첫 번째와 마지막 블록을 0으로 초기화해야하기 때문에 2개 이상의 page가 필요할 수도 있음
-* fs-block-size의 일부만 쓰여진 경우 나머지 부분을 0으로 초기화 함
-* EOF인 경우 short IO를 반환하고 가지고 있던 page를 release 함
-* 모든 블록 조회가 수행됨. READ 요청의 경우 i_mutex를 초기화하여 초기화되지 않은 블록을 찾는 것을 방지 할 수 있음
-* bio 완료를 기다리지 않아도 되는 유일한 경우는 부분 aio_read 혹은 전체 aio_write를 수행하는 경우임. 이 경우 bio 완료가 aio_complete역시 호출함. 유일하게 aio_complete를 안전하게 호출할 수 있는 때는 -EIOCBQUEUED가 반환되었을 경우임. 이 코드블록에서만 -EIOCBQUEUE가 반환될 수 있음
+* Direct IO를 수행하기 위해 user 영역 버퍼, 파일 오프셋, 요청한 데이터의 크기의 정렬 여부을 확인하고, direct IO의 context를 유지하기 위해 dio, sdio 구조체에 요청에 대한 정보를 채움. 
+* dio, sdio 구조체를 인자로 [[do_direct_IO|static int do_direct_IO(struct dio *dio, struct dio_submit *sdio, struct buffer_head *map_bh)]] 함수를 호출하며 반환값에 따른 종료 처리까지 담당함. 일반적으로 bio 요청의 완료를 기다리지만, 부분적으로 비동기 읽기를 수행하거나 전체 비동기 쓰기를 수행하는 경우 bio 요청의 완료를 기다리지 않고 -EIOCBQUEUED를 반환함. 이 경우 bio 요청이 완료되며 aio_complete를 호출하여 비동기 IO에 관한 종료 처리를 함
 
 ## Analysis
 
