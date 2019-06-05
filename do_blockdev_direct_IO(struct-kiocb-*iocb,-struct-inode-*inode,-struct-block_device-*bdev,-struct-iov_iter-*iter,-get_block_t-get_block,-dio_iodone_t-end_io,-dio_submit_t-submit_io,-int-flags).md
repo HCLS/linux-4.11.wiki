@@ -285,23 +285,17 @@ Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣
 1143         retval = -ENOMEM;
 1144         if (!dio)
 1145                 goto out;
+...          ...
+1196         dio->inode = inode;
+1197         if (iov_iter_rw(iter) == WRITE) {
+1198                 dio->op = REQ_OP_WRITE;
+1199                 dio->op_flags = REQ_SYNC | REQ_IDLE;
+1200         } else {
+1201                 dio->op = REQ_OP_READ;
+1202         }
 ```
 * dio 구조체를 할당받음
-* dio (device IO) 구조체에 직접 전송 요청을 처리하기 위한 정보가 저장됨 
-
-```c
-1172         /* Once we sampled i_size check for reads beyond EOF */
-1173         dio->i_size = i_size_read(inode);
-1174         if (iov_iter_rw(iter) == READ && offset >= dio->i_size) {
-1175                 if (dio->flags & DIO_LOCKING)
-1176                         inode_unlock(inode);
-1177                 kmem_cache_free(dio_cache, dio);
-1178                 retval = 0;
-1179                 goto out;
-1180         }
-```
-* dio->i_size에 파일 크기를 복사함
-* 읽기모드이며 offset이 파일 사이즈보다 크거나 같은 경우 자원을 반환하고 리턴함
+* dio (device IO) 구조체에 직접 전송 요청을 처리하기 위한 정보가 저장됨
 
 ```c
 1204         /*
