@@ -352,6 +352,22 @@ Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣
 * dio와 sdio 구조체에 정보를 채워 넣음
 
 ```c
+1249         /*
+1250          * In case of non-aligned buffers, we may need 2 more
+1251          * pages since we need to zero out first and last block.
+1252          */
+1253         if (unlikely(sdio.blkfactor))
+1254                 sdio.pages_in_io = 2;
+1255
+1256         sdio.pages_in_io += iov_iter_npages(iter, INT_MAX);
+1257
+1258         blk_start_plug(&plug);
+```
+* User 영역의 버퍼 주소가 page 단위로 정렬되어 있지 않으면, 2개의 추가 페이지가 필요함
+* User 영역 버퍼의 페이지 개수를 sdio.pages_in_io에 더함
+* plug 구조체를 초기화함
+
+```c
 1260         retval = do_direct_IO(dio, &sdio, &map_bh);
 1261         if (retval)
 1262                 dio_cleanup(dio, &sdio);
@@ -364,6 +380,6 @@ Direct IO의 핵심. 요청에 대한 정보를 dio, sdio 구조체에 채워넣
 1269                 retval = 0;
 1270         }
 ```
-* [[do_direct_IO|static int do_direct_IO(struct dio *dio, struct dio_submit *sdio, struct buffer_head *map_bh)]] 
+* [[do_direct_IO|static int do_direct_IO(struct dio *dio, struct dio_submit *sdio, struct buffer_head *map_bh)]] 를 통해 direct IO를 수행함
 
 ## Parameters
