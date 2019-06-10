@@ -173,6 +173,43 @@
 bio 구조체는 IO를 수행할 디바이스의 블록 정보와 데이터를 메모리에 저장하기 위한 메모리 영역의 정보를 포함. bio는 블록장치의 물리적으로 연속된 영역을 단위로 생성됨. 이 함수는 bio 구조체의 정보를 채워넣고 발행하는 함수임. 프로세스 공간의 페이지를 1개씩 처리하며 이것이 제일 큰 루프가 됨. 이 루프 안에서 get_blocks 함수를 호출하여 장치의 블록 번호를 구하고 블록이 연속된 구간을 1개의 bio 구조체로 만듬
 
 ## Analysis
+```c
+ 908         const unsigned blkbits = sdio->blkbits;
+ 909         const unsigned i_blkbits = blkbits + sdio->blkfactor;
+ 910         int ret = 0;
+ 912         while (sdio->block_in_file < sdio->final_block_in_request) {
+ 913                 struct page *page;
+ 914                 size_t from, to;
+ 915
+ 916                 page = dio_get_page(dio, sdio);
+ 917                 if (IS_ERR(page)) {
+ 918                         ret = PTR_ERR(page);
+ 919                         goto out;
+ 920                 }
+ 921                 from = sdio->head ? 0 : sdio->from;
+ 922                 to = (sdio->head == sdio->tail - 1) ? sdio->to : PAGE_SIZE;
+ 923                 sdio->head++;
+ 924
+ 925                 while (from < to) {
+ ...                 ...
+1050                 }
+1051
+1052                 /* Drop the ref which was taken in get_user_pages() */
+1053                 put_page(page);
+1054         }
+1055 out:
+1056         return ret;
+1057 }
+```
+* 요청한 마지막 블록을 읽을 때까지 반복 수행함
+  * dio_get_page를 통해 user buffer에 해당하는 페이지를 가져옴 👍 (queue 생성?)
+  * put_page를 통해 처리 완료된 페이지 자원을 해제함 
+  * 👍 from, to 확인 필요
+
+This function obtains the pages (struct page) backing the user buffer by calling
+get_user_pages_fast, obtains the block number of the corresponding page, and
+invokes submit_page_section.
+
 * [[submit_page_section|static inline int submit_page_section(struct dio *dio, struct dio_submit *sdio, struct page *page, unsigned offset, unsigned len, sector_t blocknr, struct buffer_head *map_bh)]]
 
 ## Parameters
