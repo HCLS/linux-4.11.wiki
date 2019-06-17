@@ -1,5 +1,5 @@
 ```c
-/* fs/do_direct_IO.c */
+/* fs/direct-io.c */
  889 /*
  890  * Walk the user pages, and the file, mapping blocks to disk and generating
  891  * a sequence of (page,offset,len,block) mappings.  These mappings are injected
