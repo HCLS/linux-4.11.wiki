@@ -207,10 +207,63 @@ bio 구조체는 IO를 수행할 디바이스의 블록 정보와 데이터를 �
   * put_page를 통해 처리 완료된 페이지 자원을 해제함 
   * dio_submit의 page queue에는 user 영역의 버퍼에 해당하는 페이지가 순서대로 존재함
     * 현재 처리하고자 하는 페이지가 첫번째 페이지면 시작 offset(sdio->from)부터 작업을 수행하고, 마지막 페이지면 종료 offset(sdio->to)까지 작업을 진행함
+  * 현재 처리하고자 하는 페이지의 from부터 to까지 IO를 수행함
+  * IO가 끝난 페이지의 참조 카운트를 낮춤
 
-This function obtains the pages (struct page) backing the user buffer by calling
-get_user_pages_fast, obtains the block number of the corresponding page, and
-invokes submit_page_section.
+```c
+ 925                 while (from < to) {
+ 926                         unsigned this_chunk_bytes;      /* # of bytes mapped */
+ 927                         unsigned this_chunk_blocks;     /* # of blocks */
+ 928                         unsigned u;
+ 929
+ 930                         if (sdio->blocks_available == 0) {
+ 931                                 /*
+ 932                                  * Need to go and map some more disk
+ 933                                  */
+ 934                                 unsigned long blkmask;
+ 935                                 unsigned long dio_remainder;
+ 936
+ 937                                 ret = get_more_blocks(dio, sdio, map_bh);
+ 938                                 if (ret) {
+ 939                                         put_page(page);
+ 940                                         goto out;
+ 941                                 }
+ 942                                 if (!buffer_mapped(map_bh))
+ 943                                         goto do_holes;
+ 944
+ 945                                 sdio->blocks_available =
+ 946                                                 map_bh->b_size >> blkbits;
+ 947                                 sdio->next_block_for_io =
+ 948                                         map_bh->b_blocknr << sdio->blkfactor;
+ 949                                 if (buffer_new(map_bh)) {
+ 950                                         clean_bdev_aliases(
+ 951                                                 map_bh->b_bdev,
+ 952                                                 map_bh->b_blocknr,
+ 953                                                 map_bh->b_size >> i_blkbits);
+ 954                                 }
+ 955
+ 956                                 if (!sdio->blkfactor)
+ 957                                         goto do_holes;
+ 958
+ 959                                 blkmask = (1 << sdio->blkfactor) - 1;
+ 960                                 dio_remainder = (sdio->block_in_file & blkmask);
+ 961
+ 962                                 /*
+ 963                                  * If we are at the start of IO and that IO
+ 964                                  * starts partway into a fs-block,
+ 965                                  * dio_remainder will be non-zero.  If the IO
+ 966                                  * is a read then we can simply advance the IO
+ 967                                  * cursor to the first block which is to be
+ 968                                  * read.  But if the IO is a write and the
+ 969                                  * block was newly allocated we cannot do that;
+ 970                                  * the start of the fs block must be zeroed out
+ 971                                  * on-disk
+ 972                                  */
+ 973                                 if (!buffer_new(map_bh))
+ 974                                         sdio->next_block_for_io += dio_remainder;
+ 975                                 sdio->blocks_available -= dio_remainder;
+ 976                         }
+```
 
 * [[submit_page_section|static inline int submit_page_section(struct dio *dio, struct dio_submit *sdio, struct page *page, unsigned offset, unsigned len, sector_t blocknr, struct buffer_head *map_bh)]]
 
