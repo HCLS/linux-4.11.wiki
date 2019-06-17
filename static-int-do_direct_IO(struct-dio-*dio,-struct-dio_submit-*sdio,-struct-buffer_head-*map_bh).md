@@ -264,6 +264,7 @@ bio 구조체는 IO를 수행할 디바이스의 블록 정보와 데이터를 �
  975                                 sdio->blocks_available -= dio_remainder;
  976                         }
 ```
+👍 USER 영역 버퍼와 disk의 physical block의 순서를 mapping
 
 * [[submit_page_section|static inline int submit_page_section(struct dio *dio, struct dio_submit *sdio, struct page *page, unsigned offset, unsigned len, sector_t blocknr, struct buffer_head *map_bh)]]
 
