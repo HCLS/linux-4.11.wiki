@@ -271,6 +271,9 @@ bio 구조체는 IO를 수행할 디바이스의 블록 정보와 데이터를 �
   * 블록 크기 (b_size)
 * buffer_mapped 매크로는 buffer_head의 상태가 mapped인지 확인함
 * get_more_blocks 함수를 통해 블록 번호 등을 요청하고, buffer_head 구조체에 정보를 저장함
+* file hole은 file offset 상 존재하나, 실제 디스크에 저장되지는 않은 공간임
+  * 예를 들어, file offset을 file 끝 너머로 옮기고 쓰기 작업을 하는 경우 file hole이 생김
+
 
 * [[submit_page_section|static inline int submit_page_section(struct dio *dio, struct dio_submit *sdio, struct page *page, unsigned offset, unsigned len, sector_t blocknr, struct buffer_head *map_bh)]]
 
