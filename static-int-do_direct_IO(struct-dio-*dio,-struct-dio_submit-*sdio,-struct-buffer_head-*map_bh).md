@@ -263,8 +263,8 @@ bio 구조체는 IO를 수행할 디바이스의 블록 정보와 데이터를 �
  975                                 sdio->blocks_available -= dio_remainder;
  976                         }
 ```
-👍 USER 영역 버퍼와 disk의 physical block의 순서를 mapping
-👍 blocks_available은 도대체 무엇인가
+* 👍 USER 영역 버퍼와 disk의 physical block의 순서를 mapping
+* 👍 blocks_available은 도대체 무엇인가
 * buffer_head가 mapped 상태가 되려면, 아래 3 가지 정보를 가져야함
   * 블록 장치 정보 (b_bdev)
   * 블록 번호 (b_blocknr)
