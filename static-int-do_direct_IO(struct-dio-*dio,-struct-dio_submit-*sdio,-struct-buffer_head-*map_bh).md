@@ -1,3 +1,49 @@
+
+
+(( 타카하시 책 ))
+do_holes: 페이지 내에 비어 있는 부분 = hole
+비어 있는 페이지 hole을? 0으로 채운다
+--> zero_user : 한 block을  zeroing함
+
+비어있는 부분
+ == 데이터 블록이 없는 경우
+ == (file) hole
+
+HOLE을 처리하는 것은
+1) buffer cache가 mapping되지 않은 경우 ( line 979 )
+== file hole 인 경우
+--> 페이지 내에 해당하는 부분을 0으로 초기화
+
+
+2) buffer cache가 mapping되고,
+하나의 블록이 더 작은 단위로 나뉘지 않고 (blkfactor == 0)
+== blkfactor가 0이면, user의 요청이 file system의 block size와 align이 맞는 경우
+
+
+3) else ( buffer cache map 완료, blkfactor != 0 )
+
+ i) file system block 의 일부에만 write하는 경우, 사용되지 않는 나머지 부분을 zeroing함
+...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ```c
 /* fs/direct-io.c */
  889 /*
